@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>منصة الأستاذ الشاملة – غلوج يوسف</title>
+<style>
+:root{
+  --accent:#0e7a5f; --accent2:#0a5c48; --accent-soft:#e3f2ec;
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef2f0; --ink:#17251f; --muted:#5c6f68;
+  --line:#d8e2dd; --danger:#c0392b; --warn:#b7791f; --ok:#1e8e4f;
+  --radius:14px; --font:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  --shadow:0 6px 24px rgba(10,40,30,.08);
+}
+[data-theme="dark"]{
+  --bg:#0d1512; --surface:#16211c; --surface2:#1d2b24; --ink:#e8f0ec; --muted:#9db3a8;
+  --line:#2c3f36; --accent-soft:#17352a; --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+[data-accent="blue"]{--accent:#1d6fb8;--accent2:#14527f;--accent-soft:#e2eef8}
+[data-accent="blue"][data-theme="dark"]{--accent-soft:#16283a}
+[data-accent="maroon"]{--accent:#8e2f45;--accent2:#6d2134;--accent-soft:#f7e6ea}
+[data-accent="maroon"][data-theme="dark"]{--accent-soft:#33181f}
+[data-accent="amber"]{--accent:#a86a12;--accent2:#7d4f0b;--accent-soft:#f7ecd9}
+[data-accent="amber"][data-theme="dark"]{--accent-soft:#33260f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;width:100%}
+textarea{resize:vertical}
+label{font-size:.85rem;font-weight:600;color:var(--muted);display:block;margin-bottom:.25rem}
+h1,h2,h3{margin:.2rem 0 .6rem;line-height:1.4}
+a{color:var(--accent)}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.5rem 1rem;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:.4rem;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:var(--surface);color:var(--accent);border:1.5px solid var(--accent)}
+.btn.soft{background:var(--accent-soft);color:var(--accent2)}
+.btn.danger{background:var(--danger)}
+.btn.small{padding:.3rem .7rem;font-size:.85rem;min-height:2rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+.grid{display:grid;gap:1rem}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:120px}
+.row>.fixed{flex:0 0 auto;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:right;vertical-align:middle}
+th{background:var(--surface2);font-weight:700}
+td input{border:0;background:transparent;padding:.2rem;text-align:center}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:99px;font-size:.75rem;font-weight:700;background:var(--accent-soft);color:var(--accent2)}
+.badge.red{background:#fbe7e4;color:var(--danger)}
+.badge.amber{background:#faf0da;color:var(--warn)}
+.badge.green{background:#e2f4e8;color:var(--ok)}
+.muted{color:var(--muted)} .small{font-size:.85rem}
+.stat{text-align:center}
+.stat .num{font-size:2rem;font-weight:800;color:var(--accent);line-height:1.2}
+.stat .lbl{color:var(--muted);font-size:.85rem}
+.notice{background:var(--accent-soft);border-radius:10px;padding:.7rem .9rem;font-size:.9rem}
+.warnbox{background:#faf0da;color:#6b4d08;border-radius:10px;padding:.7rem .9rem;font-size:.9rem}
+[data-theme="dark"] .warnbox{background:#33260f;color:#e8c87a}
+.errbox{background:#fbe7e4;color:#7c241a;border-radius:10px;padding:.7rem .9rem;font-size:.9rem}
+[data-theme="dark"] .errbox{background:#3a1a16;color:#f0a99f}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:.4rem 1rem;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip{display:inline-flex;align-items:center;gap:.3rem;background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:.25rem .7rem;font-size:.85rem;cursor:pointer;min-height:2.25rem}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.progress{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:90;padding:1rem}
+.modal.open{display:flex}
+.modal .box{background:var(--surface);border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:1.2rem}
+.toast{position:fixed;bottom:1rem;inset-inline-start:50%;transform:translateX(50%);background:#123528;color:#fff;padding:.7rem 1.2rem;border-radius:12px;z-index:120;display:none;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.show{display:block}
+.print-area{display:none}
+@media print{
+  body>*{display:none!important}
+  .print-area{display:block!important;color:#000;background:#fff;font-size:13px}
+  .print-area table th{background:#eee!important}
+}
+/* ===== Layout ===== */
+#authScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;background:linear-gradient(160deg,var(--accent2),var(--accent) 55%,#0d3b2e)}
+.auth-card{background:var(--surface);border-radius:20px;padding:1.6rem;max-width:430px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.auth-card h1{font-size:1.35rem;text-align:center;color:var(--accent2)}
+.auth-card .sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+#app{display:none;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem}
+.topbar .brand{font-weight:800;color:var(--accent2);font-size:1rem;white-space:nowrap}
+.topbar .spacer{flex:1}
+.iconbtn{background:var(--surface2);border:1px solid var(--line);border-radius:10px;width:2.5rem;height:2.5rem;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;color:var(--ink)}
+.layout{display:flex;align-items:flex-start}
+.sidebar{width:250px;flex:0 0 250px;background:var(--surface);border-inline-end:1px solid var(--line);padding:.7rem;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
+.sidebar button{display:flex;width:100%;align-items:center;gap:.55rem;background:transparent;border:0;border-radius:10px;padding:.5rem .6rem;font-size:.92rem;font-weight:600;color:var(--ink);text-align:right;min-height:2.6rem}
+.sidebar button:hover{background:var(--surface2)}
+.sidebar button.on{background:var(--accent-soft);color:var(--accent2)}
+.sidebar .grp{font-size:.72rem;color:var(--muted);font-weight:800;margin:.7rem .4rem .2rem;letter-spacing:.02em}
+.main{flex:1;min-width:0;padding:1.1rem;max-width:1200px;margin:0 auto;width:100%}
+section.page{display:none}
+section.page.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.page.on{animation:none}}
+.pagehead{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem}
+.pagehead h2{font-size:1.35rem;margin:0}
+.quickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.7rem}
+.quick{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem .4rem;text-align:center;cursor:pointer;font-weight:700;font-size:.85rem;box-shadow:var(--shadow)}
+.quick .ic{font-size:1.5rem;display:block;margin-bottom:.3rem}
+.quick:hover{border-color:var(--accent)}
+.seatgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:.5rem}
+.seat{border:1.5px solid var(--line);border-radius:10px;padding:.5rem .3rem;text-align:center;font-size:.8rem;background:var(--surface2);cursor:pointer;min-height:3.4rem}
+.seat b{display:block;font-size:.85rem}
+.chatlog{display:flex;flex-direction:column;gap:.6rem;max-height:55vh;overflow:auto;padding:.4rem}
+.msg{max-width:88%;padding:.6rem .85rem;border-radius:14px;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-start;background:var(--accent);color:#fff;border-end-start-radius:4px}
+.msg.ai{align-self:flex-end;background:var(--surface2);border-end-end-radius:4px}
+.wheelwrap{display:flex;flex-direction:column;align-items:center;gap:1rem}
+canvas#wheel{max-width:92vw;height:auto}
+.tt{overflow-x:auto}
+.tt table{min-width:640px}
+.tt td{cursor:pointer;min-height:3rem;min-width:86px}
+.tt td:hover{background:var(--accent-soft)}
+.footer{padding:1.2rem;text-align:center;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);margin-top:2rem}
+.kpi-ring{width:86px;height:86px;margin:0 auto}
+@media(max-width:820px){
+  .sidebar{position:fixed;inset-inline-start:0;top:0;height:100vh;z-index:80;transform:translateX(105%);transition:transform .25s;box-shadow:var(--shadow);padding-top:3.2rem}
+  .sidebar.open{transform:none!important}
+  .main{padding:.8rem}
+  .topbar .brand{font-size:.9rem}
+}
+.sigpad{border:1.5px dashed var(--line);border-radius:10px;background:#fff;width:100%;height:150px;touch-action:none}
+.fileitem{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;background:var(--surface)}
+.fileitem .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ===================== AUTH ===================== -->
+<div id="authScreen">
+  <div class="auth-card">
+    <h1>منصة الأستاذ الشاملة</h1>
+    <p class="sub">غلوج يوسف — ناظر التعليم الابتدائي<br>مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة</p>
+    <div class="tabs" style="justify-content:center">
+      <button id="tabLogin" class="on" onclick="authTab('login')">تسجيل الدخول</button>
+      <button id="tabReg" onclick="authTab('reg')">حساب جديد</button>
+    </div>
+    <div id="loginForm">
+      <div style="margin-bottom:.7rem"><label>اسم المستخدم</label><input id="liUser" autocomplete="username"></div>
+      <div style="margin-bottom:.9rem"><label>كلمة المرور</label><input id="liPass" type="password" autocomplete="current-password"></div>
+      <button class="btn" style="width:100%" onclick="doLogin()">دخول</button>
+      <button class="btn ghost" style="width:100%;margin-top:.6rem" onclick="guestLogin()">الدخول كزائر</button>
+      <p class="small muted" style="text-align:center;margin-top:.8rem">حساباتك وبياناتك محفوظة على هذا الجهاز فقط.</p>
+    </div>
+    <div id="regForm" style="display:none">
+      <div style="margin-bottom:.6rem"><label>الاسم الكامل</label><input id="rgName"></div>
+      <div style="margin-bottom:.6rem"><label>اسم المستخدم</label><input id="rgUser" autocomplete="username"></div>
+      <div class="row" style="margin-bottom:.6rem">
+        <div><label>الطور</label><select id="rgStage"><option>ابتدائي</option><option>متوسط</option><option>ثانوي</option></select></div>
+        <div><label>المادة الرئيسية</label><input id="rgSubject" placeholder="مثال: اللغة العربية"></div>
+      </div>
+      <div style="margin-bottom:.9rem"><label>كلمة المرور</label><input id="rgPass" type="password" autocomplete="new-password"></div>
+      <button class="btn" style="width:100%" onclick="doRegister()">إنشاء الحساب والدخول</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app">
+  <div class="topbar">
+    <button class="iconbtn" id="menuBtn" aria-label="القائمة">☰</button>
+    <span class="brand">منصة الأستاذ الشاملة</span>
+    <span class="spacer"></span>
+    <span class="small muted" id="clockBox" style="white-space:nowrap"></span>
+    <button class="iconbtn" onclick="go('dashboard')" title="الرئيسية" aria-label="الرئيسية">🏠</button>
+    <button class="iconbtn" id="darkBtn" onclick="toggleDark()" title="الوضع الليلي" aria-label="الوضع الليلي">🌙</button>
+    <span class="badge" id="userBadge"></span>
+    <button class="btn small ghost" onclick="logout()">خروج</button>
+  </div>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="main" id="main"></main>
+  </div>
+  <div class="footer">من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة — جميع الحقوق محفوظة 2026</div>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<div class="print-area" id="printArea"></div>
+
+<script>
+"use strict";
+/* =================== التخزين والحالة =================== */
+const LS_KEY='ghloudj_platform_v1';
+let DB=null, session=null;
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function defaultDB(){return {
+  users:[], groups:[], grades:[], attendance:{}, notebook:[], timetable:{}, reminders:[],
+  progression:[], memos:[], scales:[], papers:[], exams:[], files:[], trash:[],
+  acquisitions:{}, councils:[], clubs:[], exchange:[], archives:[], backups:[],
+  settings:{dark:false,accent:'green',font:'Cairo',geminiKey:'',profile:{name:'غلوج يوسف',phone:'',school:'مدرسة 08 ماي 45 أولاد رشاش',wilaya:'خنشلة',stage:'ابتدائي',subject:'اللغة العربية'}},
+  seeded:false
+}}
+function loadDB(){
+  try{const raw=localStorage.getItem(LS_KEY); DB=raw?JSON.parse(raw):defaultDB();}catch(e){DB=defaultDB();}
+  if(!DB.settings)DB.settings=defaultDB().settings;
+}
+function saveDB(silent){
+  try{
+    localStorage.setItem(LS_KEY,JSON.stringify(DB));
+    if(!silent){
+      const snap=JSON.stringify(DB);
+      DB.backups=DB.backups||[]; DB.backups.unshift({at:Date.now(),data:snap});
+      DB.backups=DB.backups.slice(0,20);
+      try{localStorage.setItem(LS_KEY,JSON.stringify(DB));}catch(e){}
+      const el=document.getElementById('saveStamp');
+      if(el)el.textContent='حُفظ في الجهاز ✓ — آخر حفظ '+new Date().toLocaleTimeString('ar-DZ');
+    }
+  }catch(e){ toast('⚠️ مساحة التخزين ممتلئة — صدّر نسخة احتياطية من الإعدادات'); }
+}
+function toast(msg,ms){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms||2600)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(html){document.getElementById('modalBox').innerHTML=html;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function confirmBox(msg,onYes){openModal('<h3>تأكيد</h3><p>'+msg+'</p><div style="display:flex;gap:.5rem;margin-top:1rem"><button class="btn danger" id="cfYes">نعم، تأكيد</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');document.getElementById('cfYes').onclick=function(){closeModal();onYes()}}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function download(name,content,mime){
+  const blob=content instanceof Blob?content:new Blob([content],{type:mime||'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function wordDoc(name,title,bodyHtml){
+  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(title)+'</title></head><body dir="rtl" style="font-family:Cairo,Arial">'+bodyHtml+'</body></html>';
+  download(name,html,'application/msword');
+}
+function printHTML(html){const p=document.getElementById('printArea');p.innerHTML=html;window.print()}
+async function sha256(str){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+
+/* =================== الذكاء الاصطناعي (Gemini) =================== */
+async function geminiAsk(prompt){
+  const key=(DB.settings.geminiKey||'').trim();
+  if(!key) return null;
+  const models=['gemini-3.8-flash','gemini-3.5-flash-lite'];
+  for(const m of models){
+    try{
+      const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),30000);
+      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{
+        method:'POST',signal:ctrl.signal,
+        headers:{'Content-Type':'application/json','x-goog-api-key':key},
+        body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+      });
+      clearTimeout(to);
+      if(!r.ok) continue;
+      const j=await r.json();
+      const txt=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts.map(p=>p.text||'').join('');
+      if(txt) return txt;
+    }catch(e){/* جرّب النموذج التالي */}
+  }
+  return null;
+}
+function localAI(kind,ctx){
+  ctx=ctx||{};
+  if(kind==='memo'){
+    return 'مذكرة درس — '+ctx.subject+' ('+ctx.level+')\nالموضوع: '+ctx.topic+'\n\nالكفاءة الختامية: يكتسب المتعلم معارف ومهارات مرتبطة بـ«'+ctx.topic+'» ويوظّفها في وضعيات دالة.\nمؤشرات الكفاءة: أن يعرّف المتعلم المفاهيم الأساسية، أن يطبّقها في تمارين متنوعة، أن يعبّر عن تعلّمه بلغة سليمة.\n\nسيرورة الدرس:\n1) وضعية الانطلاق (5 د): سؤال محفّز من واقع المتعلمين حول '+ctx.topic+'.\n2) بناء التعلمات (25 د): عرض تدريجي، أمثلة محلولة جماعياً، ثم نشاط تطبيقي ثنائي.\n3) الاستثمار والتوظيف (10 د): تمرين فردي قصير وتقويم تكويني فوري.\n4) الخلاصة (5 د): صياغة جماعية لخلاصة الدرس وتدوينها.\n\nالوسائل: السبورة، الكتاب المدرسي، بطاقات نشاط.\nالتقويم: ملاحظة المشاركة + صحة التمرين التطبيقي.\nالواجب المنزلي: تمرين داعم من الكتاب.';
+  }
+  if(kind==='exam'){
+    const max=ctx.stage==='ابتدائي'?10:20;
+    return 'موضوع '+(ctx.type||'اختبار')+' في '+ctx.subject+' — '+ctx.level+'\nالمدة: '+(ctx.duration||'ساعة')+' | المجموع: /'+max+'\n\nالتمرين الأول (0'+(max===10?2:4)+'ن): أسئلة مباشرة حول '+ctx.unit+' — عرّف، اشرح، أعطِ مثالاً.\nالتمرين الثاني (0'+(max===10?2:4)+'ن): تطبيق عملي متدرج الصعوبة حول '+ctx.unit+'.\nالتمرين الثالث (0'+(max===10?2:4)+'ن): تحليل ومقارنة واستنتاج.\nالتمرين الرابع (0'+(max===10?2:4)+'ن): تركيب وربط بين مكتسبات الوحدة.\nالوضعية الإدماجية (0'+(max===10?2:4)+'ن): وضعية من الحياة اليومية يوظّف فيها المتعلم مكتسبات '+ctx.unit+' لحل مشكلة مركّبة.';
+  }
+  if(kind==='chat'){
+    return 'أهلاً بك أستاذ. أنا مساعدك المحلي داخل المنصة. أستطيع مساعدتك في: تحضير المذكرات، توليد الاختبارات، اقتراح أنشطة تعلم نشط، صياغة ملاحظات بيداغوجية، وتلخيص النصوص. لأسئلة أوسع، أضف مفتاح Gemini من الإعدادات لتفعيل الذكاء الكامل. اسألني مثلاً: «اقترح نشاطاً افتتاحياً لدرس الكسور».';
+  }
+  if(kind==='strategy'){
+    return 'استراتيجية مقترحة: «فكّر – زاوج – شارك»\n1) يفكّر كل تلميذ فردياً في السؤال (دقيقتان).\n2) يناقش مع زميله ويقارنان الإجابات (3 دقائق).\n3) تشارك كل ثنائية خلاصتها مع القسم.\nمناسبة لتنشيط '+ (ctx.subject||'الدرس') +' ورفع مشاركة الخجولين.';
+  }
+  return 'تم التوليد محلياً بنجاح.';
+}
+/* =================== الحسابات =================== */
+function authTab(t){
+  document.getElementById('loginForm').style.display=t==='login'?'block':'none';
+  document.getElementById('regForm').style.display=t==='reg'?'block':'none';
+  document.getElementById('tabLogin').classList.toggle('on',t==='login');
+  document.getElementById('tabReg').classList.toggle('on',t==='reg');
+}
+async function doRegister(){
+  const name=document.getElementById('rgName').value.trim(),user=document.getElementById('rgUser').value.trim(),
+        pass=document.getElementById('rgPass').value,stage=document.getElementById('rgStage').value,
+        subj=document.getElementById('rgSubject').value.trim();
+  if(!name||!user||!pass){toast('املأ الاسم واسم المستخدم وكلمة المرور');return}
+  if(DB.users.some(u=>u.user===user)){toast('اسم المستخدم مستعمل — اختر غيره');return}
+  const role=DB.users.length===0?'admin':'teacher';
+  const u={id:uid(),name,user,pass:await sha256(pass),role,stage,subject:subj,created:Date.now()};
+  DB.users.push(u); saveDB(true);
+  startSession(u); toast('مرحباً بك، '+name);
+}
+async function doLogin(){
+  const user=document.getElementById('liUser').value.trim(),pass=document.getElementById('liPass').value;
+  const u=DB.users.find(x=>x.user===user);
+  if(!u){toast('لا يوجد حساب بهذا الاسم');return}
+  if(u.pass!==await sha256(pass)){toast('كلمة المرور غير صحيحة');return}
+  startSession(u); toast('مرحباً بعودتك، '+u.name);
+}
+function guestLogin(){startSession({id:'guest',name:'زائر',role:'guest',stage:'ابتدائي'});toast('دخلت كزائر — جرّب كل الأقسام بحرية')}
+function startSession(u){
+  session=u; sessionStorage.setItem('ghloudj_session',u.id);
+  document.getElementById('authScreen').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('userBadge').textContent=u.name;
+  applySettings(); buildNav(); seedDemo(); go('dashboard'); tickClock();
+}
+function logout(){session=null;sessionStorage.removeItem('ghloudj_session');location.reload()}
+function applySettings(){
+  const s=DB.settings;
+  document.documentElement.setAttribute('data-theme',s.dark?'dark':'light');
+  document.documentElement.setAttribute('data-accent',s.accent||'green');
+  document.body.style.fontFamily="'"+(s.font||'Cairo')+"','Segoe UI',Tahoma,Arial,sans-serif";
+  document.getElementById('darkBtn').textContent=s.dark?'☀️':'🌙';
+}
+function toggleDark(){DB.settings.dark=!DB.settings.dark;saveDB(true);applySettings()}
+function tickClock(){
+  const el=document.getElementById('clockBox'); if(!el||el._on)return; el._on=true;
+  const upd=()=>{const d=new Date();el.textContent=d.toLocaleDateString('ar-DZ',{weekday:'long',day:'numeric',month:'long'})+' • '+d.toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+  upd(); setInterval(upd,1000);
+}
+function seedDemo(){
+  if(DB.seeded) return; DB.seeded=true;
+  const names=['بن عيسى أمين (مثال)','حمداوي سارة (مثال)','قادري يوسف (مثال)','مرابط خديجة (مثال)','سعدي بلال (مثال)','زروقي مريم (مثال)','بوقرة أيوب (مثال)','شريف نور الهدى (مثال)','عمراني وليد (مثال)','بلقاسم أسماء (مثال)'];
+  const g={id:uid(),name:'السنة الخامسة — فوج 1 (مثال)',stage:'ابتدائي',subject:'اللغة العربية',pupils:names.map((n,i)=>({id:uid(),name:n,num:i+1}))};
+  DB.groups.push(g);
+  const types=['فرض','اختبار','تقويم مستمر'];
+  g.pupils.forEach((p,i)=>{types.forEach(t=>{DB.grades.push({id:uid(),groupId:g.id,pupilId:p.id,type:t,subject:'اللغة العربية',mark:+(6+((i*7+t.length*3)%9)*0.5).toFixed(2),max:10,date:todayStr()})})});
+  DB.memos.push(
+    {id:uid(),title:'مذكرة درس الكسور العشرية (مثال)',subject:'الرياضيات',level:'السنة الخامسة',unit:'الأعداد والكسور',mine:false,body:'درس تفاعلي حول قراءة وكتابة الكسور العشرية ومقارنتها، مع أنشطة تطبيقية متدرجة.'},
+    {id:uid(),title:'مذكرة الفعل الماضي والمضارع (مثال)',subject:'اللغة العربية',level:'السنة الرابعة',unit:'النحو',mine:false,body:'تمييز زمن الفعل وإعرابه في جمل بسيطة، مع وضعية إدماجية قصيرة.'},
+    {id:uid(),title:'مذكرة درس الجهاز الهضمي (مثال)',subject:'التربية العلمية',level:'السنة الرابعة',unit:'جسم الإنسان',mine:false,body:'ملاحظة وتجريب مبسّط لمسار الغذاء ووظائف أعضاء الجهاز الهضمي.'}
+  );
+  DB.clubs.push(
+    {id:uid(),name:'نادي القراءة والمطالعة (مثال)',field:'ثقافي',sup:'الأستاذ المشرف',day:'الثلاثاء',time:'13:30',motto:'نقرأ لنرتقي',goals:'تنمية حب المطالعة ومهارات التعبير.'},
+    {id:uid(),name:'نادي الرياضيات الممتعة (مثال)',field:'علمي',sup:'الأستاذ المشرف',day:'الأربعاء',time:'13:30',motto:'نفكّر ونلعب',goals:'ألغاز ومسابقات رياضية أسبوعية.'}
+  );
+  saveDB(true);
+}
+const NAV=[
+ ['القسم الرئيسي',[['dashboard','🏠 لوحة التحكم'],['live','▶️ الحصة الآن'],['videos','🎬 دروس فيديو']]],
+ ['التلاميذ والنقاط',[['groups','👥 الأفواج التربوية'],['grades','📊 سجل النقاط والمسح'],['attendance','✅ الحضور والتقويم'],['seating','🪑 مخطط الجلوس والدفتر'],['acquisitions','🔤 تقييم المكتسبات'],['annual','📈 المعدل السنوي والمعالجة'],['councils','🏛️ مجالس الأقسام'],['certificates','🎓 الشهادات والدعم']]],
+ ['التحضير والتدريس',[['notebook','📓 الكراس اليومي الرسمي'],['timetable','🗓️ استعمال الزمن'],['progression','🧭 التدرّج السنوي'],['memoAI','📝 تحضير مذكرة بالذكاء'],['examgen','🧾 مولّد الاختبارات'],['corrector','🖊️ المصحح الآلي'],['memobank','📚 بنك المذكرات'],['active','🎯 التعلم النشط والقرص']]],
+ ['الأدوات',[['assistant','🤖 المساعد الذكي'],['excel','📗 ملفات الإكسل'],['clubs','🏅 النوادي والجمعيات'],['community','🌍 المجتمع والمؤسسة']]],
+ ['النظام',[['settings','⚙️ الأرشيف والإعدادات'],['participants','👤 المشاركون',true]]]
+];
+let currentPage='dashboard';
+function buildNav(){
+  const sb=document.getElementById('sidebar'); let h='';
+  NAV.forEach(([g,items])=>{
+    h+='<div class="grp">'+g+'</div>';
+    items.forEach(([id,label,adminOnly])=>{
+      if(adminOnly&&!(session&&session.role==='admin'))return;
+      h+='<button data-page="'+id+'" onclick="go(\''+id+'\')">'+label+'</button>';
+    });
+  });
+  sb.innerHTML=h;
+}
+function go(id){
+  currentPage=id;
+  document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('on',b.dataset.page===id));
+  document.getElementById('sidebar').classList.remove('open');
+  const m=document.getElementById('main');
+  const fn=PAGES[id]; m.innerHTML=fn?fn():'<div class="card">قسم قيد التحضير</div>';
+  window.scrollTo({top:0});
+  const init=INITS[id]; if(init)init();
+}
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+function head(title,extra){return '<div class="pagehead"><button class="btn small ghost" onclick="go(\'dashboard\')">→ رجوع</button><h2>'+title+'</h2><span style="flex:1"></span>'+(extra||'')+'</div>'}
+function groupOptions(sel){return DB.groups.map(g=>'<option value="'+g.id+'"'+(g.id===sel?' selected':'')+'>'+esc(g.name)+'</option>').join('')}
+let selGroupId=null;
+function curGroup(){return DB.groups.find(g=>g.id===selGroupId)||DB.groups[0]}
+function maxMark(g){const st=g?g.stage:(session&&session.stage)||'ابتدائي';return st==='ابتدائي'?10:20}
+function appr(m,max){const r=m/max;return r>=0.9?'ممتاز':r>=0.75?'جيد جداً':r>=0.6?'جيد':r>=0.5?'متوسط':r>=0.35?'دون المتوسط':'يحتاج إلى دعم'}
+function pupilAvg(pid){
+  const gs=DB.grades.filter(g=>g.pupilId===pid); if(!gs.length)return null;
+  return gs.reduce((a,g)=>a+(g.mark/(g.max||10))*10,0)/gs.length;
+}
+function ringSVG(pct){
+  const c=2*Math.PI*36, off=c*(1-Math.min(100,Math.max(0,pct))/100);
+  return '<svg class="kpi-ring" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="var(--surface2)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" transform="rotate(-90 43 43)"/><text x="43" y="49" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">'+Math.round(pct)+'%</text></svg>';
+}
+function barChartSVG(data){
+  if(!data.length)return '<p class="muted">لا بيانات بعد</p>';
+  const mx=Math.max(...data.map(d=>d.v),1);
+  return '<svg viewBox="0 0 320 '+(data.length*30+8)+'" style="width:100%">'+data.map((d,i)=>{
+    const y=i*30+4,w=Math.max(3,(d.v/mx)*165);
+    return '<text x="318" y="'+(y+15)+'" font-size="11" fill="var(--ink)" text-anchor="end">'+esc(d.l)+'</text><rect x="'+(252-w)+'" y="'+y+'" width="'+w+'" height="17" rx="4" fill="var(--accent)"/><text x="'+(246-w)+'" y="'+(y+13)+'" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="end">'+d.v+'</text>';
+  }).join('')+'</svg>';
+}
+const PAGES={}, INITS={};
+PAGES.dashboard=function(){
+  const pupils=DB.groups.reduce((a,g)=>a+g.pupils.length,0);
+  const allMarks=DB.grades.map(g=>g.mark/(g.max||10)*100);
+  const succ=allMarks.length?allMarks.filter(v=>v>=50).length/allMarks.length*100:0;
+  const quick=[['live','▶️','الحصة الآن'],['assistant','🎙️','مساعد صوتي'],['grades','📷','مسح كشف النقاط'],['groups','🔍','بحث عن تلميذ'],['videos','🎬','دروس فيديو'],['settings','🌙','الوضع الليلي'],['excel','📗','استيراد إكسل'],['excel','🗂️','إدارة الملفات'],['notebook','📓','ملف تفتيش'],['certificates','✍️','توقيع']];
+  return '<div class="pagehead"><h2>لوحة التحكم الرئيسية</h2><span style="flex:1"></span><span class="small muted" id="saveStamp">حُفظ في الجهاز ✓</span></div>'
+  +'<div class="notice" style="margin-bottom:1rem">🔒 تنبيه: جميع بياناتك تبقى محفوظة على جهازك فقط، ولا تُرفع إلى أي خادم. المنصة مفتوحة بالكامل — بلا اشتراك ولا دفع ولا قفل.</div>'
+  +'<div class="grid c4" style="margin-bottom:1rem">'
+  +'<div class="card stat"><div class="num">'+DB.groups.length+'</div><div class="lbl">الأفواج</div></div>'
+  +'<div class="card stat"><div class="num">'+pupils+'</div><div class="lbl">التلاميذ</div></div>'
+  +'<div class="card stat"><div class="num">'+DB.grades.length+'</div><div class="lbl">النقاط المرصودة</div></div>'
+  +'<div class="card stat"><div class="num">'+DB.notebook.length+'</div><div class="lbl">حصص الكراس اليومي</div></div></div>'
+  +'<div class="grid c2" style="margin-bottom:1rem"><div class="card"><h3>نسبة النجاح العامة (≥ النصف)</h3>'+ringSVG(succ)+'<p class="small muted" style="text-align:center">من '+DB.grades.length+' نقطة مرصودة</p></div>'
+  +'<div class="card"><h3>توزيع النقاط حسب نوع التقييم</h3>'+barChartSVG(['فرض','اختبار','تقويم مستمر','واجب منزلي','مشاركة','سلوك'].map(t=>({l:t,v:DB.grades.filter(g=>g.type===t).length})))+'</div></div>'
+  +'<h3>أزرار سريعة</h3><div class="quickgrid" style="margin-bottom:1rem">'+quick.map(q=>'<div class="quick" onclick="quickGo(\''+q[0]+'\',\''+q[2]+'\')"><span class="ic">'+q[1]+'</span>'+q[2]+'</div>').join('')+'</div>'
+  +'<div class="card"><h3>اختر الفوج العامل</h3><div class="row"><div><label>الفوج</label><select onchange="selGroupId=this.value;toast(\'تم اختيار الفوج\')">'+groupOptions(selGroupId)+'</select></div>'
+  +'<div style="flex:0 0 auto"><button class="btn" onclick="go(\'live\')">بدء حصة الآن</button></div></div>'
+  +'<p class="small" style="margin-top:.8rem">الأدوات المفضلة: <button class="chip" onclick="go(\'memoAI\')">📝 مذكرة بالذكاء</button> <button class="chip" onclick="go(\'corrector\')">🖊️ المصحح الآلي</button> <button class="chip" onclick="go(\'active\')">🎡 القرص الدوار</button> <button class="chip" onclick="go(\'examgen\')">🧾 مولّد الاختبارات</button></p></div>';
+};
+function quickGo(page,label){
+  if(label==='الوضع الليلي'){toggleDark();toast(DB.settings.dark?'تم تفعيل الوضع الليلي':'تم تفعيل الوضع النهاري');return}
+  if(label==='مساعد صوتي'){go('assistant');setTimeout(()=>startVoice('chatText'),400);return}
+  if(label==='بحث عن تلميذ'){go('groups');setTimeout(()=>{const i=document.getElementById('pupilSearch');if(i)i.focus()},300);return}
+  if(label==='ملف تفتيش'){go('notebook');return}
+  if(label==='توقيع'){go('certificates');setTimeout(()=>{const t=document.querySelector('[data-tab="sign"]');if(t)t.click()},300);return}
+  go(page);
+}
+let liveState={};
+PAGES.live=function(){
+  const g=curGroup();
+  if(!g)return head('الحصة الآن')+'<div class="card">أنشئ فوجاً أولاً من قسم الأفواج.</div>';
+  const key=g.id+'|'+todayStr();
+  const att=DB.attendance[key]||{};
+  return head('وضع الحصة الآن — '+esc(g.name))
+  +'<div class="card"><p class="small muted">سجّل الغياب والمشاركة معاً في جلسة حية. اضغط بطاقة التلميذ لتدوير حالته (حاضر ← غائب ← متأخر ← مبرر)، واضغط النجمة لاحتساب مشاركة اليوم.</p>'
+  +'<div class="row" style="margin-bottom:.8rem"><div style="flex:0 0 auto"><button class="btn soft" onclick="liveAllPresent()">الكل حاضر</button></div><div style="flex:0 0 auto"><button class="btn" onclick="saveDB();toast(\'تم حفظ جلسة اليوم ✓\')">حفظ الجلسة</button></div><div style="flex:0 0 auto"><button class="btn ghost" onclick="liveRandom()">🎲 اختيار عشوائي</button></div><span id="livePick" style="font-weight:800;color:var(--accent2)"></span></div>'
+  +'<div class="seatgrid">'+g.pupils.map(p=>{
+    const st=att[p.id]||'حاضر'; const star=(liveState[key]&&liveState[key][p.id])||0;
+    const col=st==='حاضر'?'':st==='غائب'?'border-color:var(--danger);background:#fbe7e4':st==='متأخر'?'border-color:var(--warn);background:#faf0da':'border-color:var(--ok);background:#e2f4e8';
+    return '<div class="seat" style="'+col+'" onclick="liveCycle(\''+p.id+'\')"><b>'+esc(p.name)+'</b>'+st+'<div onclick="event.stopPropagation();liveStar(\''+p.id+'\')" style="font-size:1.05rem">'+(star?'⭐':'☆')+' مشاركة</div></div>';
+  }).join('')+'</div></div>';
+};
+function liveCycle(pid){
+  const g=curGroup(),key=g.id+'|'+todayStr();
+  DB.attendance[key]=DB.attendance[key]||{};
+  const order=['حاضر','غائب','متأخر','مبرر'];
+  const cur=DB.attendance[key][pid]||'حاضر';
+  DB.attendance[key][pid]=order[(order.indexOf(cur)+1)%order.length];
+  saveDB(true); go('live');
+}
+function liveAllPresent(){const g=curGroup(),key=g.id+'|'+todayStr();DB.attendance[key]=DB.attendance[key]||{};g.pupils.forEach(p=>DB.attendance[key][p.id]='حاضر');saveDB(true);go('live')}
+function liveStar(pid){
+  const g=curGroup(),key=g.id+'|'+todayStr();
+  liveState[key]=liveState[key]||{}; liveState[key][pid]=liveState[key][pid]?0:1;
+  if(liveState[key][pid]){DB.grades.push({id:uid(),groupId:g.id,pupilId:pid,type:'مشاركة',subject:g.subject||'—',mark:maxMark(g),max:maxMark(g),date:todayStr()});saveDB();}
+  go('live');
+}
+function liveRandom(){const g=curGroup();const p=g.pupils[Math.floor(Math.random()*g.pupils.length)];document.getElementById('livePick').textContent='🎯 '+p.name;speak(p.name)}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u)}catch(e){}}
+PAGES.groups=function(){
+  return head('الأفواج التربوية','<button class="btn" onclick="demoGroup()">✨ فوج تجريبي بنقرة</button>')
+  +'<div class="grid c2"><div class="card"><h3>إنشاء فوج جديد</h3>'
+  +'<div style="margin-bottom:.6rem"><label>اسم الفوج</label><input id="gName" placeholder="مثال: السنة الثالثة — فوج 2"></div>'
+  +'<div class="row" style="margin-bottom:.6rem"><div><label>الطور</label><select id="gStage"><option>ابتدائي</option><option>متوسط</option><option>ثانوي</option></select></div><div><label>المادة</label><input id="gSubject" placeholder="اللغة العربية"></div></div>'
+  +'<div style="margin-bottom:.6rem"><label>قائمة التلاميذ — سطر لكل تلميذ (اللقب ثم الاسم)</label><textarea id="gPupils" rows="7" placeholder="بن عيسى أمين&#10;حمداوي سارة"></textarea></div>'
+  +'<button class="btn" onclick="createGroup()">إنشاء الفوج</button>'
+  +'<hr style="border-color:var(--line);margin:1rem 0"><h3>استيراد من إكسل الرقمنة</h3>'
+  +'<p class="small muted">ملف CSV بأعمدة: الرقم، اللقب، الاسم — أو الصق الأسماء في الحقل أعلاه مباشرة.</p>'
+  +'<input type="file" id="gFile" accept=".csv,.tsv,.txt"><button class="btn soft" style="margin-top:.5rem" onclick="importGroupFile()">استيراد كفوج جديد</button></div>'
+  +'<div class="card"><h3>أفواجي ('+DB.groups.length+')</h3><input id="pupilSearch" placeholder="🔍 بحث عن تلميذ في كل الأفواج…" oninput="renderGroupList(this.value)" style="margin-bottom:.7rem"><div id="groupList"></div></div></div>';
+};
+INITS.groups=function(){renderGroupList('')};
+function renderGroupList(q){
+  const el=document.getElementById('groupList'); if(!el)return;
+  el.innerHTML=DB.groups.map(g=>{
+    const match=q?g.pupils.filter(p=>p.name.includes(q)):[];
+    if(q&&!match.length&&!g.name.includes(q))return '';
+    return '<div style="border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.6rem"><b>'+esc(g.name)+'</b> <span class="badge">'+g.pupils.length+' تلميذاً</span> <span class="badge">'+esc(g.stage)+'</span>'
+    +(q&&match.length?'<div class="small" style="margin-top:.3rem">نتائج البحث: '+match.map(p=>esc(p.name)).join('، ')+'</div>':'')
+    +'<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem"><button class="btn small" onclick="selGroupId=\''+g.id+'\';go(\'grades\')">النقاط</button><button class="btn small soft" onclick="selGroupId=\''+g.id+'\';go(\'attendance\')">الحضور</button><button class="btn small ghost" onclick="editGroup(\''+g.id+'\')">تعديل القائمة</button><button class="btn small danger" onclick="delGroup(\''+g.id+'\')">حذف</button></div></div>';
+  }).join('')||'<p class="muted">لا أفواج مطابقة.</p>';
+}
+function createGroup(){
+  const name=document.getElementById('gName').value.trim(); if(!name){toast('أدخل اسم الفوج');return}
+  const lines=document.getElementById('gPupils').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const g={id:uid(),name,stage:document.getElementById('gStage').value,subject:document.getElementById('gSubject').value.trim()||'—',pupils:lines.map((n,i)=>({id:uid(),name:n,num:i+1}))};
+  DB.groups.push(g); selGroupId=g.id; saveDB(); toast('تم إنشاء الفوج بـ'+g.pupils.length+' تلميذاً'); go('groups');
+}
+function demoGroup(){
+  const base=['مراد سفيان (مثال)','بلعيد إيمان (مثال)','خليفي عمر (مثال)','رحماني لينا (مثال)','بوزيد أنس (مثال)','سليماني هبة (مثال)'];
+  const g={id:uid(),name:'فوج تجريبي '+(DB.groups.length+1)+' (مثال)',stage:'ابتدائي',subject:'الرياضيات',pupils:base.map((n,i)=>({id:uid(),name:n,num:i+1}))};
+  DB.groups.push(g); selGroupId=g.id; saveDB(); toast('تم إنشاء الفوج التجريبي'); go('groups');
+}
+function delGroup(id){confirmBox('حذف هذا الفوج وكل نقاطه وحضوره؟',function(){DB.groups=DB.groups.filter(g=>g.id!==id);DB.grades=DB.grades.filter(g=>g.groupId!==id);saveDB();go('groups')})}
+function editGroup(id){
+  const g=DB.groups.find(x=>x.id===id);
+  openModal('<h3>تعديل قائمة: '+esc(g.name)+'</h3><label>الأسماء — سطر لكل تلميذ</label><textarea id="egList" rows="10">'+esc(g.pupils.map(p=>p.name).join('\n'))+'</textarea><div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn" onclick="saveEditGroup(\''+id+'\')">حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');
+}
+function saveEditGroup(id){
+  const g=DB.groups.find(x=>x.id===id);
+  const lines=document.getElementById('egList').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const old={}; g.pupils.forEach(p=>old[p.name]=p.id);
+  g.pupils=lines.map((n,i)=>({id:old[n]||uid(),name:n,num:i+1}));
+  saveDB(); closeModal(); toast('تم تحديث القائمة'); go('groups');
+}
+function importGroupFile(){
+  const f=document.getElementById('gFile').files[0]; if(!f){toast('اختر ملفاً أولاً');return}
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const rows=String(rd.result).split(/\r?\n/).map(l=>l.split(/[,;\t]/).map(c=>c.trim())).filter(r=>r.join(''));
+    const names=rows.map(r=>r.length>2?(r[1]+' '+r[2]):r[r.length-1]).filter(n=>n&&!/الاسم|name/i.test(n));
+    const g={id:uid(),name:'فوج مستورد — '+f.name.replace(/\.[^.]+$/,''),stage:(session&&session.stage)||'ابتدائي',subject:'—',pupils:names.map((n,i)=>({id:uid(),name:n,num:i+1}))};
+    DB.groups.push(g); selGroupId=g.id; saveDB(); toast('تم استيراد '+names.length+' تلميذاً'); go('groups');
+  };
+  rd.readAsText(f);
+}
+let gradeType='اختبار', gradeSubject='';
+PAGES.grades=function(){
+  const g=curGroup();
+  if(!g)return head('سجل النقاط والمسح')+'<div class="card">أنشئ فوجاً أولاً.</div>';
+  const max=maxMark(g);
+  const types=['فرض','اختبار','تقويم مستمر','واجب منزلي','مشاركة','سلوك'];
+  if(!gradeSubject)gradeSubject=g.subject||'';
+  return head('سجل النقاط والمسح — '+esc(g.name))
+  +'<div class="card" style="margin-bottom:1rem"><div class="row">'
+  +'<div><label>الفوج</label><select onchange="selGroupId=this.value;gradeSubject=\'\';go(\'grades\')">'+groupOptions(g.id)+'</select></div>'
+  +'<div><label>نوع التقييم</label><select onchange="gradeType=this.value;go(\'grades\')">'+types.map(t=>'<option'+(t===gradeType?' selected':'')+'>'+t+'</option>').join('')+'</select></div>'
+  +'<div><label>المادة</label><input value="'+esc(gradeSubject)+'" onchange="gradeSubject=this.value;go(\'grades\')"></div>'
+  +'<div style="flex:0 0 auto"><span class="badge">السلم: /'+max+'</span></div></div>'
+  +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem"><button class="btn soft" onclick="document.getElementById(\'scanFile\').click()">📷 مسح كشف النقاط (صورة)</button><input type="file" id="scanFile" accept="image/*" style="display:none" onchange="scanSheet(this)"><button class="btn ghost" onclick="exportGrades()">تصدير CSV</button><button class="btn ghost" onclick="printGrades()">🖨️ طباعة الكشف</button></div>'
+  +'<div id="scanBox"></div></div>'
+  +'<div class="card"><div style="overflow-x:auto"><table><tr><th>الرقم</th><th>اللقب والاسم</th><th>النقطة /'+max+'</th><th>التقدير</th></tr>'
+  +g.pupils.map(p=>{
+    const gr=DB.grades.find(x=>x.groupId===g.id&&x.pupilId===p.id&&x.type===gradeType&&x.subject===gradeSubject);
+    return '<tr><td>'+p.num+'</td><td>'+esc(p.name)+'</td><td><input type="number" step="0.25" min="0" max="'+max+'" value="'+(gr?gr.mark:'')+'" onchange="setGrade(\''+p.id+'\',this.value)"></td><td>'+(gr?appr(gr.mark,max):'<span class="muted">—</span>')+'</td></tr>';
+  }).join('')+'</table></div>'
+  +'<p class="small muted" style="margin-top:.6rem">معدل الفوج لهذا التقييم: <b>'+groupAvgText(g)+'</b> — تُحفظ النقاط تلقائياً عند الإدخال.</p></div>';
+};
+function groupAvgText(g){
+  const gs=DB.grades.filter(x=>x.groupId===g.id&&x.type===gradeType&&x.subject===gradeSubject);
+  if(!gs.length)return '—';
+  return (gs.reduce((a,x)=>a+x.mark,0)/gs.length).toFixed(2)+' / '+maxMark(g);
+}
+function setGrade(pid,val){
+  const g=curGroup(),max=maxMark(g); const v=parseFloat(val);
+  DB.grades=DB.grades.filter(x=>!(x.groupId===g.id&&x.pupilId===pid&&x.type===gradeType&&x.subject===gradeSubject));
+  if(!isNaN(v)){DB.grades.push({id:uid(),groupId:g.id,pupilId:pid,type:gradeType,subject:gradeSubject,mark:Math.max(0,Math.min(max,v)),max,date:todayStr()});}
+  saveDB(); toast('حُفظت النقطة ✓'); go('grades');
+}
+function scanSheet(input){
+  const f=input.files[0]; if(!f)return;
+  const url=URL.createObjectURL(f);
+  document.getElementById('scanBox').innerHTML='<div class="warnbox" style="margin-top:.8rem">تم استلام صورة الكشف. القراءة الآلية بالذكاء تتطلب مفتاح Gemini (من قسم الإعدادات). راجع الصورة وأدخل النقاط في الجدول أدناه — لا تُحفظ أي قراءة قبل مراجعتك واعتمادك.<br><img src="'+url+'" alt="صورة كشف النقاط" style="max-width:100%;border-radius:10px;margin-top:.5rem"></div>';
+}
+function exportGrades(){
+  const g=curGroup();
+  let csv='الرقم;اللقب والاسم;النوع;المادة;النقطة;التقدير\n';
+  DB.grades.filter(x=>x.groupId===g.id).forEach(x=>{const p=g.pupils.find(pp=>pp.id===x.pupilId);csv+=(p?p.num:'')+';'+(p?p.name:'')+';'+x.type+';'+x.subject+';'+x.mark+';'+appr(x.mark,x.max||maxMark(g))+'\n'});
+  download('نقاط-'+g.name+'.csv','\ufeff'+csv,'text/csv;charset=utf-8'); toast('تم تصدير الكشف');
+}
+function printGrades(){
+  const g=curGroup(),max=maxMark(g);
+  printHTML('<h2 style="text-align:center">كشف نقاط — '+esc(g.name)+'</h2><p style="text-align:center">'+esc(DB.settings.profile.school)+' — ولاية '+esc(DB.settings.profile.wilaya)+'</p><table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse"><tr><th>الرقم</th><th>اللقب والاسم</th><th>المعدل /'+max+'</th><th>التقدير</th></tr>'+g.pupils.map(p=>{const gs=DB.grades.filter(x=>x.pupilId===p.id);const a=gs.length?gs.reduce((s,x)=>s+x.mark,0)/gs.length:null;return '<tr><td>'+p.num+'</td><td>'+esc(p.name)+'</td><td>'+(a==null?'—':a.toFixed(2))+'</td><td>'+(a==null?'—':appr(a,max))+'</td></tr>'}).join('')+'</table><p>الأستاذ: '+esc(DB.settings.profile.name)+'</p>');
+}
+let attDate=todayStr();
+PAGES.attendance=function(){
+  const g=curGroup();
+  if(!g)return head('الحضور والتقويم المستمر')+'<div class="card">أنشئ فوجاً أولاً.</div>';
+  const key=g.id+'|'+attDate, att=DB.attendance[key]||{};
+  const counts={'حاضر':0,'غائب':0,'متأخر':0,'مبرر':0};
+  g.pupils.forEach(p=>{counts[att[p.id]||'حاضر']++});
+  const repeat=g.pupils.map(p=>{let n=0;Object.keys(DB.attendance).forEach(k=>{if(k.indexOf(g.id+'|')===0&&DB.attendance[k][p.id]==='غائب')n++});return {p,n}}).filter(x=>x.n>=3);
+  return head('الحضور والتقويم المستمر')
+  +'<div class="card" style="margin-bottom:1rem"><div class="row"><div><label>الفوج</label><select onchange="selGroupId=this.value;go(\'attendance\')">'+groupOptions(g.id)+'</select></div><div><label>اليوم</label><input type="date" value="'+attDate+'" onchange="attDate=this.value;go(\'attendance\')"></div>'
+  +'<div style="flex:0 0 auto"><button class="btn ghost" onclick="exportAtt()">تصدير التقرير</button></div></div>'
+  +'<p style="margin-top:.7rem"><span class="badge green">حاضر: '+counts['حاضر']+'</span> <span class="badge red">غائب: '+counts['غائب']+'</span> <span class="badge amber">متأخر: '+counts['متأخر']+'</span> <span class="badge">مبرر: '+counts['مبرر']+'</span></p>'
+  +(repeat.length?'<div class="warnbox">⚠️ تنبيه غياب متكرر (3 أيام فأكثر): '+repeat.map(x=>esc(x.p.name)+' ('+x.n+' أيام)').join('، ')+'</div>':'')
+  +'</div>'
+  +'<div class="card"><div style="overflow-x:auto"><table><tr><th>الرقم</th><th>اللقب والاسم</th><th>الحالة</th></tr>'
+  +g.pupils.map(p=>'<tr><td>'+p.num+'</td><td>'+esc(p.name)+'</td><td><div style="display:flex;gap:.3rem;flex-wrap:wrap">'+['حاضر','غائب','متأخر','مبرر'].map(s=>'<button class="chip'+((att[p.id]||'حاضر')===s?' on':'')+'" onclick="setAtt(\''+p.id+'\',\''+s+'\')">'+s+'</button>').join('')+'</div></td></tr>').join('')
+  +'</table></div></div>';
+};
+function setAtt(pid,s){const g=curGroup(),key=g.id+'|'+attDate;DB.attendance[key]=DB.attendance[key]||{};DB.attendance[key][pid]=s;saveDB();go('attendance')}
+/* ---------- 6) مخطط الجلوس والدفتر اليومي ---------- */
+PAGES.seating=function(){
+  const g=curGroup();
+  if(!g)return head('مخطط الجلوس والدفتر اليومي')+'<div class="card">أنشئ فوجاً أولاً.</div>';
+  const notes=DB.seatingNotes||{};
+  return head('مخطط الجلوس والدفتر اليومي — '+esc(g.name))
+  +'<div class="card" style="margin-bottom:1rem"><div style="text-align:center;background:var(--accent-soft);border-radius:10px;padding:.5rem;font-weight:800;margin-bottom:.8rem">📋 السبورة</div>'
+  +'<div class="seatgrid">'+g.pupils.map((p,i)=>'<div class="seat" onclick="seatNote(\''+p.id+'\')"><b>'+esc(p.name)+'</b>مقعد '+(i+1)+(notes[p.id]?'<div class="small">📝 '+esc(notes[p.id])+'</div>':'')+'</div>').join('')+'</div>'
+  +'<p class="small muted" style="margin-top:.6rem">اضغط أي مقعد لتدوين ملاحظة يومية عن التلميذ (سلوك، مشاركة، ملاحظة للمفتش…).</p></div>'
+  +'<div class="card"><h3>سجل ملاحظات الدفتر اليومي</h3>'+(Object.keys(notes).length?Object.keys(notes).map(pid=>{const p=g.pupils.find(x=>x.id===pid);return p?'<p>• <b>'+esc(p.name)+'</b>: '+esc(notes[pid])+'</p>':''}).join(''):'<p class="muted">لا ملاحظات بعد.</p>')+'</div>';
+};
+function seatNote(pid){
+  const g=curGroup(),p=g.pupils.find(x=>x.id===pid);
+  DB.seatingNotes=DB.seatingNotes||{};
+  openModal('<h3>ملاحظة يومية — '+esc(p.name)+'</h3><textarea id="snText" rows="4" placeholder="ملاحظة اليوم…">'+esc(DB.seatingNotes[pid]||'')+'</textarea><div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn" onclick="DB.seatingNotes[\''+pid+'\']=document.getElementById(\'snText\').value;saveDB();closeModal();go(\'seating\');toast(\'حُفظت الملاحظة\')">حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');
+}
+/* ---------- 7) الكراس اليومي الرسمي ---------- */
+PAGES.notebook=function(){
+  return head('الكراس اليومي الرسمي','<button class="btn" onclick="nbWordAll()">📄 تصدير Word رسمي</button>')
+  +'<div class="card" style="margin-bottom:1rem"><h3>تسجيل حصة جديدة</h3>'
+  +'<div class="row"><div><label>التاريخ</label><input type="date" id="nbDate" value="'+todayStr()+'"></div><div><label>الحصة الزمنية</label><input id="nbTime" placeholder="08:00 – 09:30"></div><div><label>الفوج</label><select id="nbGroup">'+groupOptions(selGroupId)+'</select></div><div><label>المجال / المادة</label><input id="nbDomain" placeholder="اللغة العربية"></div></div>'
+  +'<div style="margin:.6rem 0"><label>عنوان الدرس (إلزامي)</label><input id="nbTitle" placeholder="عنوان الدرس"></div>'
+  +'<div class="row"><div><label>الأهداف والكفاءات المستهدفة</label><textarea id="nbGoals" rows="3"></textarea></div><div><label>الغيابات والتأخرات</label><textarea id="nbAbs" rows="3" placeholder="أسماء الغائبين والمتأخرين"></textarea></div></div>'
+  +'<div class="row" style="margin-top:.6rem"><div><label>الواجبات المسندة</label><textarea id="nbHw" rows="2"></textarea></div><div><label>ملاحظات</label><textarea id="nbNotes" rows="2"></textarea></div></div>'
+  +'<button class="btn" style="margin-top:.7rem" onclick="nbAdd()">حفظ الحصة في السجل</button></div>'
+  +'<div class="card"><h3>سجل الحصص ('+DB.notebook.length+')</h3>'
+  +(DB.notebook.length?DB.notebook.slice().reverse().map(n=>'<div style="border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.6rem"><b>'+esc(n.date)+' — '+esc(n.title)+'</b> <span class="badge">'+esc(n.domain)+'</span> <span class="badge">'+esc(n.groupName)+'</span><div class="small muted">'+esc(n.goals||'')+'</div><div style="display:flex;gap:.4rem;margin-top:.4rem"><button class="btn small soft" onclick="nbPrint(\''+n.id+'\')">🖨️ طباعة</button><button class="btn small danger" onclick="DB.notebook=DB.notebook.filter(x=>x.id!==\''+n.id+'\');saveDB();go(\'notebook\')">حذف</button></div></div>').join(''):'<p class="muted">لا حصص مسجلة بعد.</p>')
+  +'</div>';
+};
+function nbAdd(){
+  const title=document.getElementById('nbTitle').value.trim();
+  if(!title){toast('عنوان الدرس إلزامي');return}
+  const gid=document.getElementById('nbGroup').value; const g=DB.groups.find(x=>x.id===gid);
+  DB.notebook.push({id:uid(),date:document.getElementById('nbDate').value,time:document.getElementById('nbTime').value,groupId:gid,groupName:g?g.name:'',domain:document.getElementById('nbDomain').value,title,goals:document.getElementById('nbGoals').value,abs:document.getElementById('nbAbs').value,hw:document.getElementById('nbHw').value,notes:document.getElementById('nbNotes').value});
+  saveDB(); toast('حُفظت الحصة في الكراس اليومي ✓'); go('notebook');
+}
+function nbHTML(n){
+  const p=DB.settings.profile;
+  return '<div style="border:2px solid #000;padding:16px"><h2 style="text-align:center">الكراس اليومي</h2><p style="text-align:center">'+esc(p.school)+' — مديرية التربية لولاية '+esc(p.wilaya)+'</p><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse"><tr><th>التاريخ</th><td>'+esc(n.date)+'</td><th>الحصة</th><td>'+esc(n.time)+'</td></tr><tr><th>الفوج</th><td>'+esc(n.groupName)+'</td><th>المجال</th><td>'+esc(n.domain)+'</td></tr><tr><th>عنوان الدرس</th><td colspan="3"><b>'+esc(n.title)+'</b></td></tr><tr><th>الأهداف والكفاءات</th><td colspan="3">'+esc(n.goals)+'</td></tr><tr><th>الغيابات والتأخرات</th><td colspan="3">'+esc(n.abs)+'</td></tr><tr><th>الواجبات</th><td colspan="3">'+esc(n.hw)+'</td></tr><tr><th>ملاحظات</th><td colspan="3">'+esc(n.notes)+'</td></tr></table><p>الأستاذ: '+esc(p.name)+'</p></div>';
+}
+function nbPrint(id){const n=DB.notebook.find(x=>x.id===id);printHTML(nbHTML(n))}
+function nbWordAll(){
+  if(!DB.notebook.length){toast('لا حصص بعد');return}
+  wordDoc('الكراس-اليومي.doc','الكراس اليومي',DB.notebook.map(nbHTML).join('<br style="page-break-after:always">'));
+  toast('تم تصدير الكراس بصيغة Word');
+}
+/* ---------- 8) جدول استعمال الزمن ---------- */
+const TT_DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const TT_SLOTS=['08:00–09:00','09:00–10:00','10:00–11:00','11:00–12:00','استراحة 12:00–13:30','13:30–14:30','14:30–15:30','15:30–16:30'];
+PAGES.timetable=function(){
+  return head('جدول استعمال الزمن')
+  +'<div class="card" style="margin-bottom:1rem"><div class="row"><div><label>مسح الجدول بالكاميرا (صورة)</label><input type="file" accept="image/*" id="ttImg" onchange="ttScan(this)"></div><div><label>بداية الفترة المسائية</label><select id="ttPm" onchange="toast(\'تم الحفظ\')"><option>13:30</option><option>14:00</option></select></div></div><div id="ttScanBox"></div>'
+  +'<p class="small muted" style="margin-top:.5rem">اضغط أي خلية لملئها (المادة — الفوج). الجدول: الأحد إلى الخميس، 7 حصص يومياً 08:00–16:30 مع استراحة 12:00–13:30.</p></div>'
+  +'<div class="card tt"><table><tr><th>الحصة</th>'+TT_DAYS.map(d=>'<th>'+d+'</th>').join('')+'</tr>'
+  +TT_SLOTS.map((s,si)=>'<tr><th>'+s+'</th>'+TT_DAYS.map((d,di)=>{const v=(DB.timetable[di+'-'+si]||'');return '<td onclick="ttEdit('+di+','+si+')">'+esc(v)+'</td>'}).join('')+'</tr>').join('')
+  +'</table></div>'
+  +'<div class="card" style="margin-top:1rem"><h3>التذكيرات</h3><div class="row"><div><label>النوع</label><select id="rmType"><option>اختبار/فرض</option><option>واجب</option><option>نقطة توقف</option><option>وسائل لازمة</option></select></div><div><label>النص</label><input id="rmText" placeholder="مثال: فرض الرياضيات — فوج 2"></div><div><label>اليوم</label><input type="date" id="rmDate" value="'+todayStr()+'"></div><div style="flex:0 0 auto"><button class="btn" onclick="rmAdd()">إضافة</button></div></div>'
+  +(DB.reminders.length?DB.reminders.map(r=>'<p>🔔 <span class="badge">'+esc(r.type)+'</span> '+esc(r.text)+' — '+esc(r.date)+' <button class="btn small danger" onclick="DB.reminders=DB.reminders.filter(x=>x.id!==\''+r.id+'\');saveDB();go(\'timetable\')">حذف</button></p>').join(''):'<p class="muted">لا تذكيرات.</p>')+'</div>';
+};
+function ttEdit(di,si){
+  const cur=DB.timetable[di+'-'+si]||'';
+  openModal('<h3>'+TT_DAYS[di]+' — '+TT_SLOTS[si]+'</h3><label>المادة — الفوج</label><input id="ttVal" value="'+esc(cur)+'" placeholder="مثال: رياضيات — 5أ1"><div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn" onclick="DB.timetable[\''+di+'-'+si+'\']=document.getElementById(\'ttVal\').value;saveDB();closeModal();go(\'timetable\')">حفظ</button><button class="btn danger" onclick="delete DB.timetable[\''+di+'-'+si+'\'];saveDB();closeModal();go(\'timetable\')">تفريغ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');
+}
+function ttScan(input){const f=input.files[0];if(!f)return;const url=URL.createObjectURL(f);document.getElementById('ttScanBox').innerHTML='<div class="warnbox" style="margin-top:.6rem">تم استلام صورة الجدول. املأ الخلايا بالضغط عليها لمطابقة صورتك — التحويل التفاعلي يبقى تحت تحكمك الكامل.<br><img src="'+url+'" alt="صورة جدول استعمال الزمن" style="max-width:100%;border-radius:10px;margin-top:.5rem"></div>'}
+function rmAdd(){const t=document.getElementById('rmText').value.trim();if(!t){toast('اكتب نص التذكير');return}DB.reminders.push({id:uid(),type:document.getElementById('rmType').value,text:t,date:document.getElementById('rmDate').value});saveDB();go('timetable')}
+/* ---------- 9) التدرّج السنوي الذكي ---------- */
+PAGES.progression=function(){
+  const months=['سبتمبر','أكتوبر','نوفمبر','ديسمبر','جانفي','فيفري','مارس','أفريل','ماي'];
+  return head('التدرّج السنوي الذكي','<button class="btn" onclick="progAI()">🤖 اقتراح تدرّج بالذكاء</button>')
+  +'<div class="card" style="margin-bottom:1rem"><div class="row"><div><label>المادة</label><input id="pgSubject" value="'+esc((session&&session.subject)||'اللغة العربية')+'"></div><div><label>المستوى</label><input id="pgLevel" value="السنة الخامسة"></div><div><label>الوحدة / الدرس</label><input id="pgUnit" placeholder="اسم الوحدة لهذا الشهر"></div><div><label>الشهر</label><select id="pgMonth">'+months.map(m=>'<option>'+m+'</option>').join('')+'</select></div><div style="flex:0 0 auto"><button class="btn" onclick="progAdd()">إضافة</button></div></div><div id="pgAiBox"></div></div>'
+  +'<div class="card"><table><tr><th>الشهر</th><th>المادة</th><th>المستوى</th><th>الوحدة</th><th>الحالة</th><th></th></tr>'
+  +(DB.progression.length?DB.progression.map(x=>'<tr><td>'+esc(x.month)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.level)+'</td><td>'+esc(x.unit)+'</td><td><button class="chip'+(x.done?' on':'')+'" onclick="x_done(\''+x.id+'\')">'+(x.done?'✓ منجزة':'قيد الإنجاز')+'</button></td><td><button class="btn small danger" onclick="DB.progression=DB.progression.filter(y=>y.id!==\''+x.id+'\');saveDB();go(\'progression\')">حذف</button></td></tr>').join(''):'<tr><td colspan="6" class="muted">لا وحدات بعد — أضف وحدتك الأولى.</td></tr>')
+  +'</table></div>';
+};
+function x_done(id){const x=DB.progression.find(y=>y.id===id);x.done=!x.done;saveDB();go('progression')}
+function progAdd(){const u=document.getElementById('pgUnit').value.trim();if(!u){toast('أدخل اسم الوحدة');return}DB.progression.push({id:uid(),subject:document.getElementById('pgSubject').value,level:document.getElementById('pgLevel').value,unit:u,month:document.getElementById('pgMonth').value,done:false});saveDB();go('progression')}
+async function progAI(){
+  const box=document.getElementById('pgAiBox');box.innerHTML='<p class="muted">جارٍ التوليد…</p>';
+  const s=document.getElementById('pgSubject').value,l=document.getElementById('pgLevel').value;
+  let txt=await geminiAsk('اقترح تدرجاً سنوياً مختصراً لمادة '+s+' مستوى '+l+' موزعاً على 9 أشهر، سطر لكل شهر.');
+  if(!txt)txt='تدرّج مقترح محلياً لـ'+s+' ('+l+'):\nسبتمبر: مراجعة المكتسبات القبلية وتشخيص.\nأكتوبر–نوفمبر: الوحدات الأساسية الأولى مع تقويم مرحلي.\nديسمبر: تقييم الفصل الأول ومعالجة بيداغوجية.\nجانفي–فيفري: وحدات جديدة أعمق + مشاريع صفية.\nمارس: تقييم الفصل الثاني.\nأفريل–ماي: إدماج شامل ومراجعة وتحضير للانتقال.';
+  box.innerHTML='<div class="notice" style="margin-top:.7rem;white-space:pre-wrap">'+esc(txt)+'</div>';
+}
+/* ---------- 10) تحضير مذكرة بالذكاء ---------- */
+let memoStep=1, memoDraft=null;
+PAGES.memoAI=function(){
+  const steps=['1) الاختيار','2) التفاصيل والسياق','3) المعاينة','4) التصدير'];
+  let body='';
+  if(memoStep===1){
+    body='<div class="row"><div><label>المستوى</label><select id="mmLevel"><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option><option selected>السنة الخامسة</option><option>متوسط — الأولى</option><option>ثانوي — الأولى</option></select></div>'
+    +'<div><label>المادة</label><input id="mmSubject" value="'+esc((session&&session.subject)||'اللغة العربية')+'"></div>'
+    +'<div><label>القسم / الفوج</label><input id="mmClass" placeholder="فوج 1"></div>'
+    +'<div><label>نوع النشاط</label><select id="mmKind"><option>درس</option><option>معالجة</option><option>تقييم</option></select></div></div>'
+    +'<button class="btn" style="margin-top:.8rem" onclick="memoStep=2;go(\'memoAI\')">التالي ←</button>';
+  }else if(memoStep===2){
+    body='<div class="row"><div><label>عنوان الدرس / الموضوع</label><input id="mmTopic" placeholder="موضوع المذكرة"></div><div><label>الحصة (رقمها في التدرج)</label><input id="mmSession" placeholder="الحصة 3"></div></div>'
+    +'<div class="row" style="margin-top:.6rem"><div><label>المنهجية</label><select id="mmMethod"><option>المقاربة بالكفاءات</option><option>التعلم النشط</option><option>حل المشكلات</option><option>التعلم التعاوني</option></select></div>'
+    +'<div><label>عدد التلاميذ</label><input id="mmCount" type="number" value="30"></div><div><label>المدة</label><input id="mmDur" value="45 دقيقة"></div>'
+    +'<div><label>لغة المحتوى</label><select id="mmLang"><option>العربية</option><option>الفرنسية</option><option>الإنجليزية</option></select></div>'
+    +'<div><label>صيغة الوثيقة</label><select id="mmFmt"><option>Word</option><option>PDF (طباعة)</option><option>نص للنسخ</option></select></div></div>'
+    +'<div style="margin-top:.6rem"><label>سياق إضافي (وسائل متوفرة، خصوصيات القسم…)</label><textarea id="mmCtx" rows="2"></textarea></div>'
+    +'<div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn ghost" onclick="memoStep=1;go(\'memoAI\')">→ السابق</button><button class="btn" onclick="memoGenerate()">🤖 توليد المذكرة</button></div><div id="mmBusy"></div>';
+  }else if(memoStep===3){
+    body='<label>معاينة المذكرة — قابلة للتعديل قبل الحفظ والتصدير (مراجعة بشرية إلزامية)</label><textarea id="mmPreview" rows="16">'+esc(memoDraft||'')+'</textarea>'
+    +'<div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap"><button class="btn ghost" onclick="memoStep=2;go(\'memoAI\')">→ السابق</button><button class="btn" onclick="memoStep=4;go(\'memoAI\')">اعتماد والانتقال للتصدير ←</button></div>';
+  }else{
+    body='<div class="notice">المذكرة جاهزة ومعتمدة منك. اختر صيغة التصدير:</div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem">'
+    +'<button class="btn" onclick="memoExportWord()">📄 تصدير Word</button><button class="btn soft" onclick="memoExportPrint()">🖨️ طباعة / PDF</button><button class="btn ghost" onclick="memoCopy()">📋 نسخ النص</button><button class="btn ghost" onclick="memoSaveBank()">حفظ في «مذكراتي»</button></div>'
+    +'<button class="btn ghost" style="margin-top:.8rem" onclick="memoStep=1;memoDraft=null;go(\'memoAI\')">مذكرة جديدة</button>';
+  }
+  return head('تحضير مذكرة درس بالذكاء الاصطناعي')
+  +'<div class="tabs">'+steps.map((s,i)=>'<button class="'+(memoStep===i+1?'on':'')+'">'+s+'</button>').join('')+'</div>'
+  +'<div class="card">'+body+'</div>';
+};
+async function memoGenerate(){
+  const topic=(document.getElementById('mmTopic')||{}).value||'';
+  if(!topic){toast('أدخل عنوان الدرس');return}
+  const ctx={subject:(document.getElementById('mmSubject')||{}).value||'',level:(document.getElementById('mmLevel')||{}).value||'',topic};
+  document.getElementById('mmBusy').innerHTML='<p class="muted">جارٍ التوليد…</p>';
+  let txt=await geminiAsk('أنت خبير بيداغوجي جزائري. حرّر مذكرة درس كاملة وفق المقاربة بالكفاءات: المادة '+ctx.subject+'، المستوى '+ctx.level+'، الموضوع: '+topic+'. تضمّن: الكفاءة الختامية، مؤشرات الكفاءة، سيرورة الدرس بمراحلها وتوقيتها، الوسائل، التقويم، الواجب المنزلي.');
+  if(!txt)txt=localAI('memo',ctx);
+  memoDraft=txt; memoStep=3; go('memoAI');
+}
+function memoExportWord(){const t=document.getElementById('mmPreview')?document.getElementById('mmPreview').value:memoDraft;wordDoc('مذكرة-درس.doc','مذكرة درس','<pre style="white-space:pre-wrap;font-family:inherit">'+esc(t)+'</pre>')}
+function memoExportPrint(){const t=memoDraft||'';printHTML('<h2 style="text-align:center">مذكرة درس</h2><pre style="white-space:pre-wrap;font-family:inherit">'+esc(t)+'</pre>')}
+function memoCopy(){navigator.clipboard&&navigator.clipboard.writeText(memoDraft||'');toast('تم نسخ المذكرة')}
+function memoSaveBank(){DB.memos.push({id:uid(),title:'مذكرة مولّدة — '+(new Date().toLocaleDateString('ar-DZ')),subject:'—',level:'—',unit:'',mine:true,body:memoDraft||''});saveDB();toast('حُفظت في مذكراتي')}
+/* ---------- 11) المساعد الذكي ---------- */
+let chatHist=[];
+PAGES.assistant=function(){
+  const sugg=['اقترح نشاطاً افتتاحياً محفّزاً','كيف أعالج ضعف القراءة الجهرية؟','صِف لي استراتيجية تعلم نشط','ساعدني في صياغة ملاحظة للمفتش'];
+  return head('المساعد الذكي للأستاذ','<button class="btn ghost" onclick="chatExport()">📤 تصدير المحادثة</button> <button class="btn ghost" onclick="chatHist=[];go(\'assistant\')">🗑️ مسح</button>')
+  +'<div class="card"><div class="chatlog" id="chatLog">'
+  +(chatHist.length?chatHist.map(m=>'<div class="msg '+(m.who==='me'?'me':'ai')+'">'+esc(m.text)+'</div>').join(''):'<div class="msg ai">مرحباً أستاذ 👋 أنا مساعدك الذكي داخل المنصة. اسألني عن التحضير، التقييم، المعالجة البيداغوجية، أو صياغة الوثائق.'+(DB.settings.geminiKey?'':' أضف مفتاح Gemini من الإعدادات لتفعيل الذكاء الكامل، أو تابع معي بالوضع المحلي.')+'</div>')
+  +'</div>'
+  +'<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0">'+sugg.map(s=>'<button class="chip" onclick="chatSend(\''+s+'\')">'+s+'</button>').join('')+'</div>'
+  +'<div style="display:flex;gap:.5rem"><input id="chatText" placeholder="اكتب سؤالك هنا…" onkeydown="if(event.key===\'Enter\')chatSend()"><button class="btn" onclick="chatSend()">إرسال</button><button class="btn soft" onclick="startVoice(\'chatText\')" title="إدخال صوتي">🎙️</button></div></div>';
+};
+INITS.assistant=function(){const l=document.getElementById('chatLog');if(l)l.scrollTop=l.scrollHeight};
+async function chatSend(preset){
+  const inp=document.getElementById('chatText');
+  const q=(preset||(inp?inp.value:'')).trim(); if(!q)return;
+  chatHist.push({who:'me',text:q}); if(inp)inp.value='';
+  go('assistant');
+  let ans=await geminiAsk('أنت مساعد بيداغوجي خبير للأستاذ الجزائري. أجب باختصار وعملياً بالعربية: '+q);
+  if(!ans)ans=localAI('chat',{});
+  chatHist.push({who:'ai',text:ans}); saveDB(true); go('assistant');
+}
+function chatExport(){download('محادثة-المساعد.txt',chatHist.map(m=>(m.who==='me'?'الأستاذ: ':'المساعد: ')+m.text).join('\n\n'));toast('تم تصدير المحادثة')}
+function startVoice(targetId){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('الإدخال الصوتي يتطلب متصفح Chrome');return}
+  const r=new SR(); r.lang='ar-DZ';
+  r.onresult=e=>{const el=document.getElementById(targetId);if(el)el.value=(el.value+' '+e.results[0][0].transcript).trim()};
+  r.onerror=()=>toast('تعذّر التعرف على الصوت');
+  r.start(); toast('🎙️ أتحدث الآن… تكلّم');
+}
+/* ---------- 12) المصحح الآلي ---------- */
+let corrStep=1, corrScale=null;
+PAGES.corrector=function(){
+  let body='';
+  if(corrStep===1){
+    const saved=DB.scales.map(s=>'<div class="fileitem" style="margin-bottom:.5rem"><span class="grow">📐 '+esc(s.name)+' — '+esc(s.subject)+' /'+s.max+'</span><button class="btn small" onclick="corrUseScale(\''+s.id+'\')">استعمال</button><button class="btn small danger" onclick="DB.scales=DB.scales.filter(x=>x.id!==\''+s.id+'\');saveDB();go(\'corrector\')">حذف</button></div>').join('');
+    body='<div class="grid c2"><div class="card"><h3>إعداد سلّم تصحيح جديد</h3>'
+    +'<div class="row"><div><label>الطور</label><select id="csStage" onchange="document.getElementById(\'csMax\').textContent=this.value===\'ابتدائي\'?\'/10\':\'/20\'"><option>ابتدائي</option><option>متوسط</option><option>ثانوي</option></select></div><div><label>المستوى</label><input id="csLevel" value="السنة الخامسة"></div><div><label>المادة</label><input id="csSubject" value="اللغة العربية"></div></div>'
+    +'<div class="row" style="margin-top:.6rem"><div><label>سياسة التصحيح</label><select id="csPolicy"><option>متوازنة</option><option>صارمة</option><option>مرنة</option></select></div><div><label>السلم</label><div class="badge" id="csMax" style="font-size:1rem">/10</div></div></div>'
+    +'<div style="margin-top:.6rem"><label>نص الموضوع (أو ارفع ملفاً PDF/Word/صورة)</label><textarea id="csTopic" rows="3" placeholder="الصق نص الموضوع هنا…"></textarea><input type="file" id="csTopicFile" accept=".pdf,.doc,.docx,image/*" style="margin-top:.4rem"></div>'
+    +'<div style="margin-top:.6rem"><label>الإجابة النموذجية (أو ارفعها)</label><textarea id="csModel" rows="3" placeholder="الصق الإجابة النموذجية…"></textarea><input type="file" id="csModelFile" accept=".pdf,.doc,.docx,image/*" style="margin-top:.4rem"></div>'
+    +'<h4 style="margin:.9rem 0 .4rem">تمارين السلّم</h4><div id="csExList"></div>'
+    +'<button class="btn soft small" onclick="csAddEx()">+ إضافة تمرين/قسم</button> <span class="small" id="csSum"></span>'
+    +'<div style="margin-top:.9rem"><button class="btn" onclick="csSave()">حفظ السلّم والانتقال للتصحيح ←</button></div></div>'
+    +'<div class="card"><h3>سلالم محفوظة</h3>'+(saved||'<p class="muted">لا سلالم بعد.</p>')+'<h3 style="margin-top:1rem">أرشيف الأوراق المصححة ('+DB.papers.length+')</h3>'
+    +(DB.papers.length?DB.papers.slice().reverse().slice(0,10).map(p=>'<p class="small">📄 '+esc(p.pupil)+' — '+esc(p.subject)+': <b>'+p.mark+'/'+p.max+'</b> ('+esc(p.date)+')</p>').join(''):'<p class="muted">لا أوراق بعد.</p>')+'</div></div>';
+  }else{
+    const g=curGroup();
+    body='<div class="card"><h3>تصحيح الأوراق — '+esc(corrScale?corrScale.name:'')+'</h3>'
+    +'<p class="small muted">ارفع صورة ورقة التلميذ أو أدخل إجابته نصاً، وسيقترح المصحح نقطة معلّلة بالقلم الأحمر. <b>المراجعة البشرية إلزامية</b>: لا تُحفظ أي نقطة قبل اعتمادك.</p>'
+    +'<div class="row"><div><label>الفوج</label><select onchange="selGroupId=this.value;go(\'corrector\')">'+groupOptions(g?g.id:'')+'</select></div><div><label>التلميذ</label><select id="cpPupil">'+(g?g.pupils.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join(''):'')+'</select></div></div>'
+    +'<div class="row" style="margin-top:.6rem"><div><label>صورة الورقة (مسح OMR سريع)</label><input type="file" accept="image/*" id="cpImg" onchange="cpPreview(this)"></div><div><label>أو إجابة التلميذ نصاً</label><textarea id="cpAnswer" rows="3"></textarea></div></div><div id="cpImgBox"></div>'
+    +'<button class="btn" style="margin-top:.7rem" onclick="cpCorrect()">🖊️ تصحيح واقتراح النقطة</button><div id="cpResult"></div>'
+    +'<div style="margin-top:.8rem"><button class="btn ghost" onclick="corrStep=1;go(\'corrector\')">→ العودة للسلالم</button></div></div>';
+  }
+  return head('المصحح الآلي للأوراق')+'<div class="tabs"><button class="'+(corrStep===1?'on':'')+'">الخطوة 1 — إعداد السلّم</button><button class="'+(corrStep===2?'on':'')+'">الخطوة 2 — تصحيح الأوراق</button></div>'+body;
+};
+INITS.corrector=function(){if(corrStep===1)csRenderEx()};
+let csExercises=[{name:'التمرين الأول',mark:4},{name:'التمرين الثاني',mark:3},{name:'الوضعية الإدماجية',mark:3}];
+function csMaxVal(){const s=document.getElementById('csStage');return s&&s.value!=='ابتدائي'?20:10}
+function csRenderEx(){
+  const el=document.getElementById('csExList'); if(!el)return;
+  el.innerHTML=csExercises.map((e,i)=>'<div style="display:flex;gap:.4rem;margin-bottom:.4rem"><input value="'+esc(e.name)+'" onchange="csExercises['+i+'].name=this.value" placeholder="اسم التمرين"><input type="number" step="0.25" value="'+e.mark+'" style="max-width:90px" onchange="csExercises['+i+'].mark=parseFloat(this.value)||0;csRenderEx()"><button class="btn small danger" onclick="csExercises.splice('+i+',1);csRenderEx()">✕</button></div>').join('');
+  const sum=csExercises.reduce((a,e)=>a+(+e.mark||0),0), mx=csMaxVal();
+  const sm=document.getElementById('csSum');
+  if(sm)sm.innerHTML=' المجموع: <b>'+sum+'</b> / '+mx+(Math.abs(sum-mx)<0.001?' <span class="badge green">✓ متماسك</span>':' <span class="badge red">⚠️ لا يساوي السلم</span>');
+}
+function csAddEx(){csExercises.push({name:'قسم جديد',mark:1});csRenderEx()}
+function csSave(){
+  const sum=csExercises.reduce((a,e)=>a+(+e.mark||0),0), mx=csMaxVal();
+  if(Math.abs(sum-mx)>0.001){toast('مجموع التمارين ('+sum+') لا يساوي السلم ('+mx+') — عدّل التوزيع');return}
+  corrScale={id:uid(),name:'سلّم '+(document.getElementById('csSubject').value||'')+' — '+(document.getElementById('csLevel').value||''),subject:document.getElementById('csSubject').value,level:document.getElementById('csLevel').value,max:mx,policy:document.getElementById('csPolicy').value,topic:document.getElementById('csTopic').value,model:document.getElementById('csModel').value,exercises:csExercises.slice()};
+  DB.scales.push(corrScale); saveDB(); corrStep=2; toast('حُفظ السلّم ✓'); go('corrector');
+}
+function corrUseScale(id){corrScale=DB.scales.find(s=>s.id===id);corrStep=2;go('corrector')}
+function cpPreview(input){const f=input.files[0];if(!f)return;document.getElementById('cpImgBox').innerHTML='<img src="'+URL.createObjectURL(f)+'" alt="ورقة التلميذ" style="max-width:100%;border-radius:10px;margin-top:.6rem">'}
+async function cpCorrect(){
+  const ans=(document.getElementById('cpAnswer')||{}).value||'';
+  const box=document.getElementById('cpResult'); box.innerHTML='<p class="muted">جارٍ التصحيح…</p>';
+  let txt=await geminiAsk('صحّح إجابة تلميذ وفق السلّم التالي بسياسة '+corrScale.policy+'. السلّم: '+JSON.stringify(corrScale.exercises)+' المجموع /'+corrScale.max+'. الإجابة النموذجية: '+corrScale.model+'. إجابة التلميذ: '+ans+'. أعطِ: النقطة المقترحة، تعليلاً بأسلوب القلم الأحمر لكل تمرين، وتشخيص الأخطاء وخطة معالجة.');
+  if(!txt){
+    const ratio=ans.trim().length>60?0.8:ans.trim().length>20?0.6:ans.trim().length>0?0.45:0.3;
+    const mark=Math.round(corrScale.max*ratio*4)/4;
+    txt='النقطة المقترحة: '+mark+'/'+corrScale.max+'\nالتعليل (وضع محلي — فعّل Gemini من الإعدادات للتصحيح الذكي الكامل): قيّمت الإجابة بطولها وتماسكها الأولي وفق سياسة «'+corrScale.policy+'».\nتشخيص الأخطاء: راجع مواضع الحذف والتلخيص المخلّ، وقارن بنية الإجابة بالإجابة النموذجية.\nالمعالجة المقترحة: نشاط دعم قصير حول أضعف تمرين، ثم إعادة تقييم مستهدف.';
+  }
+  box.innerHTML='<div class="warnbox" style="margin-top:.8rem"><b>اقتراح المصحح — بانتظار مراجعتك:</b><div style="white-space:pre-wrap;margin:.5rem 0">'+esc(txt)+'</div>'
+  +'<div class="row"><div><label>النقطة المعتمدة منك</label><input type="number" id="cpFinal" step="0.25" min="0" max="'+corrScale.max+'"></div><div style="flex:0 0 auto"><button class="btn" onclick="cpSave()">اعتماد وحفظ في سجل النقاط</button></div></div></div>';
+}
+function cpSave(){
+  const v=parseFloat(document.getElementById('cpFinal').value);
+  if(isNaN(v)){toast('أدخل النقطة المعتمدة');return}
+  const g=curGroup(),pid=document.getElementById('cpPupil').value,p=g.pupils.find(x=>x.id===pid);
+  DB.grades.push({id:uid(),groupId:g.id,pupilId:pid,type:'اختبار',subject:corrScale.subject,mark:v,max:corrScale.max,date:todayStr()});
+  DB.papers.push({id:uid(),pupil:p?p.name:'',subject:corrScale.subject,mark:v,max:corrScale.max,date:todayStr()});
+  saveDB(); toast('حُفظت النقطة المعتمدة في السجل والأرشيف ✓'); document.getElementById('cpResult').innerHTML='<div class="notice">تم الحفظ بنجاح.</div>';
+}
+/* ---------- 13) مولّد المواضيع والاختبارات ---------- */
+let examDraft=null;
+PAGES.examgen=function(){
+  return head('مولّد المواضيع والاختبارات')
+  +'<div class="card" style="margin-bottom:1rem"><div class="row">'
+  +'<div><label>الطور</label><select id="exStage"><option>ابتدائي</option><option>متوسط</option><option>ثانوي</option></select></div>'
+  +'<div><label>المستوى</label><input id="exLevel" value="السنة الخامسة"></div>'
+  +'<div><label>المادة</label><input id="exSubject" value="'+esc((session&&session.subject)||'اللغة العربية')+'"></div>'
+  +'<div><label>القسم</label><input id="exUnit" placeholder="اسم القسم/الوحدة"></div></div>'
+  +'<div class="row" style="margin-top:.6rem"><div><label>النوع</label><select id="exType"><option>اختبار</option><option>فرض</option><option>تقويم</option><option>امتحان فصلي</option></select></div>'
+  +'<div><label>المدة</label><input id="exDur" value="ساعة واحدة"></div>'
+  +'<div><label>الصعوبة</label><select id="exDiff"><option>متوسطة</option><option>سهلة</option><option>صعبة</option><option>متدرجة</option></select></div>'
+  +'<div><label>صيغة الأسئلة</label><select id="exFmt"><option>مفتوحة</option><option>اختيار من متعدد</option><option>مختلطة</option></select></div></div>'
+  +'<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem"><span class="small muted" style="align-self:center">مدة سريعة:</span>'+['30 دقيقة','45 دقيقة','ساعة','ساعة ونصف','ساعتان'].map(d=>'<button class="chip" onclick="document.getElementById(\'exDur\').value=\''+d+'\'">'+d+'</button>').join('')+'</div>'
+  +'<button class="btn" style="margin-top:.8rem" onclick="examGenerate()">🤖 توليد الموضوع</button> <span id="exBusy"></span></div>'
+  +(examDraft?'<div class="card"><h3>المعاينة والتعديل (مراجعة إلزامية قبل التصدير)</h3><textarea id="exText" rows="15">'+esc(examDraft.text)+'</textarea>'
+  +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem"><button class="btn" onclick="examWord()">📄 تصدير Word</button><button class="btn soft" onclick="examPrint()">🖨️ طباعة / PDF</button><button class="btn ghost" onclick="examToCorrector()">إرسال السلّم إلى المصحح</button><button class="btn ghost" onclick="examSave()">حفظ في بنك اختباراتي</button></div></div>':'')
+  +(DB.exams.length?'<div class="card" style="margin-top:1rem"><h3>اختباراتي المحفوظة ('+DB.exams.length+')</h3>'+DB.exams.slice().reverse().map(e=>'<div class="fileitem" style="margin-bottom:.5rem"><span class="grow">🧾 '+esc(e.title)+'</span><button class="btn small danger" onclick="DB.exams=DB.exams.filter(x=>x.id!==\''+e.id+'\');saveDB();go(\'examgen\')">حذف</button></div>').join('')+'</div>':'');
+};
+async function examGenerate(){
+  const ctx={stage:document.getElementById('exStage').value,level:document.getElementById('exLevel').value,subject:document.getElementById('exSubject').value,unit:document.getElementById('exUnit').value||'الوحدة الحالية',type:document.getElementById('exType').value,duration:document.getElementById('exDur').value,diff:document.getElementById('exDiff').value,fmt:document.getElementById('exFmt').value};
+  document.getElementById('exBusy').textContent='جارٍ التوليد…';
+  let txt=await geminiAsk('ولّد موضوع '+ctx.type+' كاملاً في '+ctx.subject+' للمستوى '+ctx.level+' حول '+ctx.unit+'، صعوبة '+ctx.diff+'، أسئلة '+ctx.fmt+'، البنية: 4 تمارين + وضعية إدماجية، مع سلم التنقيط، المدة '+ctx.duration+'.');
+  if(!txt)txt=localAI('exam',ctx);
+  examDraft={text:txt,ctx}; go('examgen');
+}
+function examWord(){wordDoc('موضوع.doc','موضوع','<pre style="white-space:pre-wrap;font-family:inherit">'+esc(document.getElementById('exText').value)+'</pre>')}
+function examPrint(){printHTML('<pre style="white-space:pre-wrap;font-family:inherit">'+esc(document.getElementById('exText').value)+'</pre>')}
+function examSave(){const t=document.getElementById('exText').value;DB.exams.push({id:uid(),title:examDraft.ctx.type+' '+examDraft.ctx.subject+' — '+examDraft.ctx.level,text:t});saveDB();toast('حُفظ في بنك الاختبارات');go('examgen')}
+/* ---------- 14) بنك المذكرات ---------- */
+let mbFilter={subject:'',level:'',q:'',mine:false};
+PAGES.memobank=function(){
+  const subjects=['','اللغة العربية','الرياضيات','التربية العلمية','التربية الإسلامية','اللغة الفرنسية','اللغة الإنجليزية'];
+  const levels=['','السنة الأولى','السنة الثانية','السنة الثالثة','السنة الرابعة','السنة الخامسة'];
+  const list=DB.memos.filter(m=>(!mbFilter.subject||m.subject===mbFilter.subject)&&(!mbFilter.level||m.level===mbFilter.level)&&(!mbFilter.mine||m.mine)&&(!mbFilter.q||m.title.includes(mbFilter.q)));
+  return head('بنك المذكرات','<button class="btn" onclick="mbImport()">⬆️ استيراد</button> <button class="btn ghost" onclick="mbExport()">⬇️ تصدير</button>')
+  +'<input type="file" id="mbFile" accept=".json" style="display:none" onchange="mbImportFile(this)">'
+  +'<div class="card" style="margin-bottom:1rem"><div class="row"><div><label>المادة</label><select onchange="mbFilter.subject=this.value;go(\'memobank\')">'+subjects.map(s=>'<option value="'+s+'"'+(mbFilter.subject===s?' selected':'')+'>'+(s||'كل المواد')+'</option>').join('')+'</select></div>'
+  +'<div><label>السنة</label><select onchange="mbFilter.level=this.value;go(\'memobank\')">'+levels.map(s=>'<option value="'+s+'"'+(mbFilter.level===s?' selected':'')+'>'+(s||'كل السنوات')+'</option>').join('')+'</select></div>'
+  +'<div><label>بحث</label><input value="'+esc(mbFilter.q)+'" oninput="mbFilter.q=this.value;go(\'memobank\')" placeholder="ابحث في العناوين…"></div>'
+  +'<div style="flex:0 0 auto"><button class="chip'+(mbFilter.mine?' on':'')+'" onclick="mbFilter.mine=!mbFilter.mine;go(\'memobank\')">📁 مذكراتي فقط</button></div></div></div>'
+  +'<div class="grid c3">'+(list.length?list.map(m=>'<div class="card"><span class="badge">'+esc(m.subject)+'</span> <span class="badge">'+esc(m.level)+'</span>'+(m.mine?' <span class="badge green">مذكراتي</span>':'')+'<h3 style="margin-top:.5rem">'+esc(m.title)+'</h3><p class="small muted">'+esc((m.body||'').slice(0,140))+'…</p><div style="display:flex;gap:.4rem"><button class="btn small" onclick="mbView(\''+m.id+'\')">عرض</button>'+(m.mine?'<button class="btn small danger" onclick="DB.memos=DB.memos.filter(x=>x.id!==\''+m.id+'\');saveDB();go(\'memobank\')">حذف</button>':'<button class="btn small soft" onclick="mbCopyMine(\''+m.id+'\')">نسخ إلى مذكراتي</button>')+'</div></div>').join(''):'<p class="muted">لا مذكرات مطابقة للفلاتر.</p>')+'</div>';
+};
+function mbView(id){const m=DB.memos.find(x=>x.id===id);openModal('<h3>'+esc(m.title)+'</h3><p class="small muted">'+esc(m.subject)+' — '+esc(m.level)+'</p><div style="white-space:pre-wrap">'+esc(m.body)+'</div><div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn" onclick="wordDoc(\'مذكرة.doc\',\'مذكرة\',\'<pre style=white-space:pre-wrap>'+esc(m.body)+'</pre>\')">تصدير Word</button><button class="btn ghost" onclick="closeModal()">إغلاق</button></div>')}
+function mbCopyMine(id){const m=DB.memos.find(x=>x.id===id);DB.memos.push({id:uid(),title:m.title,subject:m.subject,level:m.level,unit:m.unit,mine:true,body:m.body});saveDB();toast('نُسخت إلى مذكراتي')}
+function mbExport(){download('بنك-المذكرات.json',JSON.stringify(DB.memos,null,1),'application/json')}
+function mbImport(){document.getElementById('mbFile').click()}
+function mbImportFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const arr=JSON.parse(r.result);arr.forEach(m=>DB.memos.push({id:uid(),title:m.title||'مذكرة مستوردة',subject:m.subject||'—',level:m.level||'—',unit:m.unit||'',mine:true,body:m.body||''}));saveDB();toast('تم استيراد '+arr.length+' مذكرة');go('memobank')}catch(e){toast('ملف غير صالح')}};r.readAsText(f)}
+/* ---------- 15) التعلم النشط والقرص الدوار ---------- */
+let alTab='strat';
+const STRATEGIES=[
+ ['فكّر – زاوج – شارك','تفكير فردي ثم ثنائي ثم مشاركة جماعية — ترفع مشاركة الجميع.'],
+ ['العصف الذهني','توليد أكبر عدد من الأفكار دون حكم، ثم الفرز والتصنيف.'],
+ ['التعلم التعاوني (جيكسو)','كل مجموعة تختص بجزء ثم تعلّمه لباقي المجموعات.'],
+ ['لعب الأدوار','تمثيل مواقف حياتية لترسيخ المفاهيم والقيم.'],
+ ['خرائط المفاهيم','تنظيم المعارف في مخطط بصري يربط المفاهيم ببعضها.'],
+ ['التعلم بالمشاريع','إنتاج جماعي ملموس يوظّف مكتسبات وحدة كاملة.'],
+ ['الأسئلة المتدرجة (بلوم)','من التذكّر إلى الإبداع عبر ستة مستويات.'],
+ ['محطات التعلم','تنقّل بين محطات أنشطة متنوعة داخل القسم.']
+];
+PAGES.active=function(){
+  const tabs=[['strat','🎯 استراتيجيات تفاعلية'],['wheel','🎡 قرص اختيار التلاميذ'],['gen','🤖 مولّد بالذكاء'],['comp','🏆 منافسة حية']];
+  let body='';
+  if(alTab==='strat')body='<div class="grid c2">'+STRATEGIES.map(s=>'<div class="card"><h3>'+s[0]+'</h3><p class="small muted">'+s[1]+'</p><button class="btn small soft" onclick="alUse(\''+s[0]+'\')">استعمال في حصتي</button></div>').join('')+'</div>';
+  else if(alTab==='wheel'){
+    const g=curGroup();
+    body='<div class="card wheelwrap"><p class="small muted">قرص دوّار بأسماء تلاميذ '+(g?esc(g.name):'—')+' مع نطق صوتي للاسم المختار.</p><canvas id="wheel" width="420" height="420"></canvas><button class="btn" style="font-size:1.05rem" onclick="spinWheel()">🎡 أدر القرص</button><div id="wheelResult" style="font-size:1.3rem;font-weight:800;color:var(--accent2)"></div></div>';
+  }
+  else if(alTab==='gen')body='<div class="card"><h3>مولّد استراتيجيات ومذكرات بالذكاء</h3><div class="row"><div><label>المادة</label><input id="alSubject" value="اللغة العربية"></div><div><label>الموضوع</label><input id="alTopic" placeholder="موضوع الدرس"></div><div style="flex:0 0 auto"><button class="btn" onclick="alGen()">توليد</button></div></div><div id="alOut" style="margin-top:.8rem"></div></div>';
+  else body='<div class="card"><h3>منافسة حية في القسم</h3><div class="row"><div><label>عدد الفرق</label><select id="cpTeams"><option>2</option><option>3</option><option>4</option></select></div><div><label>موضوع المسابقة</label><input id="cpTopic" placeholder="مثال: جدول الضرب"></div><div style="flex:0 0 auto"><button class="btn" onclick="compStart()">بدء المسابقة</button></div></div><div id="compBox" style="margin-top:1rem"></div></div>';
+  return head('التعلم النشط والقرص الدوار')
+  +'<div class="tabs">'+tabs.map(t=>'<button data-tab="'+t[0]+'" class="'+(alTab===t[0]?'on':'')+'" onclick="alTab=\''+t[0]+'\';go(\'active\')">'+t[1]+'</button>').join('')+'</div>'+body;
+};
+INITS.active=function(){if(alTab==='wheel')drawWheel(0)};
+function alUse(name){toast('أضيفت «'+name+'» إلى خطة حصتك — سجّلها في الكراس اليومي');go('notebook')}
+let wheelAngle=0, wheelSpinning=false;
+function wheelColors(){return ['#0e7a5f','#e9b949','#4a90c2','#c05b7a','#7a5fb8','#d97c2b','#3aa08a','#8a6d3b']}
+function drawWheel(rot){
+  const cv=document.getElementById('wheel'); if(!cv)return;
+  const g=curGroup(); if(!g||!g.pupils.length)return;
+  const ctx=cv.getContext('2d'), cx=210, cy=210, R=200, n=g.pupils.length, cols=wheelColors();
+  ctx.clearRect(0,0,420,420);
+  for(let i=0;i<n;i++){
+    const a0=rot+i*2*Math.PI/n, a1=rot+(i+1)*2*Math.PI/n;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,a0,a1);ctx.closePath();
+    ctx.fillStyle=cols[i%cols.length];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate((a0+a1)/2);ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='bold 13px Cairo,Tahoma';
+    const nm=g.pupils[i].name.replace(' (مثال)','');
+    ctx.fillText(nm.length>14?nm.slice(0,14)+'…':nm,R-12,5);ctx.restore();
+  }
+  ctx.beginPath();ctx.arc(cx,cy,30,0,7);ctx.fillStyle='#123528';ctx.fill();
+  ctx.beginPath();ctx.moveTo(cx,8);ctx.lineTo(cx-13,34);ctx.lineTo(cx+13,34);ctx.closePath();ctx.fillStyle='#c0392b';ctx.fill();
+}
+function spinWheel(){
+  if(wheelSpinning)return; const g=curGroup(); if(!g||!g.pupils.length){toast('لا تلاميذ في الفوج');return}
+  wheelSpinning=true;
+  const n=g.pupils.length, target=Math.floor(Math.random()*n);
+  const seg=2*Math.PI/n;
+  let finalRot=(Math.PI*2)*(5+Math.random()*2) - (target*seg+seg/2) - Math.PI/2;
+  const start=wheelAngle, t0=performance.now(), dur=3800;
+  function frame(t){
+    const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+    wheelAngle=start+(finalRot-start)*e; drawWheel(wheelAngle);
+    if(k<1)requestAnimationFrame(frame);
+    else{wheelSpinning=false;const p=g.pupils[target];document.getElementById('wheelResult').textContent='🎉 '+p.name;speak(p.name)}
+  }
+  requestAnimationFrame(frame);
+}
+async function alGen(){
+  const out=document.getElementById('alOut'); out.innerHTML='<p class="muted">جارٍ التوليد…</p>';
+  const s=document.getElementById('alSubject').value,t=document.getElementById('alTopic').value;
+  let txt=await geminiAsk('اقترح استراتيجية تعلم نشط مفصلة لدرس '+t+' في '+s+' مع خطوات التنفيذ وتوقيتها.');
+  if(!txt)txt=localAI('strategy',{subject:s});
+  out.innerHTML='<div class="notice" style="white-space:pre-wrap">'+esc(txt)+'</div>';
+}
+let compState=null;
+function compStart(){
+  const n=+document.getElementById('cpTeams').value, topic=document.getElementById('cpTopic').value||'ثقافة عامة';
+  compState={scores:Array(n).fill(0),q:1,topic};
+  compRender();
+}
+function compRender(){
+  const box=document.getElementById('compBox'); if(!box||!compState)return;
+  const qs=['ما ناتج 7 × 8؟','ما عاصمة الجزائر؟','ما جمع كلمة «كتاب»؟','كم عدد ألوان علم الجزائر؟','ما أكبر كوكب؟','ما ضد كلمة «سريع»؟','كم 100 ÷ 4؟','ما أول سورة في القرآن؟'];
+  box.innerHTML='<div class="notice">السؤال '+compState.q+' — حول: '+esc(compState.topic)+'<br><b style="font-size:1.1rem">'+qs[(compState.q-1)%qs.length]+'</b></div>'
+  +'<div class="grid c4" style="margin-top:.8rem">'+compState.scores.map((s,i)=>'<div class="card stat"><div class="lbl">الفريق '+(i+1)+'</div><div class="num">'+s+'</div><button class="btn small" onclick="compState.scores['+i+']+=10;compState.q++;compRender()">+10 إجابة صحيحة</button></div>').join('')+'</div>'
+  +'<button class="btn ghost" style="margin-top:.8rem" onclick="compEnd()">إنهاء وإعلان الفائز</button>';
+}
+function compEnd(){
+  const mx=Math.max(...compState.scores), win=compState.scores.indexOf(mx)+1;
+  document.getElementById('compBox').innerHTML='<div class="notice" style="font-size:1.15rem;text-align:center">🏆 الفائز: <b>الفريق '+win+'</b> بـ'+mx+' نقطة! أحسنتم جميعاً 👏</div>';
+  speak('الفائز هو الفريق '+win);
+}
+/* ---------- 16) إدارة ملفات الإكسل ---------- */
+let xlStage='ابتدائي';
+PAGES.excel=function(){
+  return head('إدارة ملفات الإكسل')
+  +'<div class="notice" style="margin-bottom:1rem">💾 التخزين محلي 100% على جهازك. ارفع ملفاتك مرة واحدة وانسخها وحمّلها وصدّرها متى شئت.</div>'
+  +'<div class="card" style="margin-bottom:1rem"><div class="row"><div><label>محدد الطور</label><select onchange="xlStage=this.value;go(\'excel\')"><option'+(xlStage==='ابتدائي'?' selected':'')+'>ابتدائي</option><option'+(xlStage==='متوسط'?' selected':'')+'>متوسط</option><option'+(xlStage==='ثانوي'?' selected':'')+'>ثانوي</option></select></div>'
+  +'<div><label>استيراد ملف أو عدة ملفات</label><input type="file" id="xlFiles" multiple accept=".csv,.tsv,.txt,.json,.xls,.xlsx"></div>'
+  +'<div style="flex:0 0 auto"><button class="btn" onclick="xlImport()">⬆️ استيراد</button></div></div></div>'
+  +'<div class="card"><h3>ملفات الطور: '+xlStage+' ('+DB.files.filter(f=>f.stage===xlStage).length+')</h3>'
+  +(DB.files.filter(f=>f.stage===xlStage).length?DB.files.filter(f=>f.stage===xlStage).map(f=>'<div class="fileitem" style="margin-bottom:.5rem"><span class="grow">📗 '+esc(f.name)+' <span class="muted small">('+(f.size/1024).toFixed(1)+' KB — '+esc(f.date)+')</span></span><button class="btn small soft" onclick="xlCopy(\''+f.id+'\')">نسخ</button><button class="btn small" onclick="xlDownload(\''+f.id+'\')">تحميل/تصدير</button><button class="btn small danger" onclick="xlTrash(\''+f.id+'\')">حذف</button></div>').join(''):'<p class="muted">لا ملفات في هذا الطور بعد.</p>')
+  +'<h3 style="margin-top:1.2rem">🗑️ سلة المحذوفات ('+DB.trash.length+')</h3>'
+  +(DB.trash.length?DB.trash.map(f=>'<div class="fileitem" style="margin-bottom:.5rem"><span class="grow">'+esc(f.name)+'</span><button class="btn small" onclick="xlRestore(\''+f.id+'\')">استرجاع</button><button class="btn small danger" onclick="DB.trash=DB.trash.filter(x=>x.id!==\''+f.id+'\');saveDB();go(\'excel\')">حذف نهائي</button></div>').join(''):'<p class="muted">السلة فارغة.</p>')+'</div>';
+};
+function xlImport(){
+  const inp=document.getElementById('xlFiles'); if(!inp.files.length){toast('اختر ملفاً أولاً');return}
+  let done=0;
+  [...inp.files].forEach(f=>{
+    const r=new FileReader();
+    r.onload=()=>{DB.files.push({id:uid(),name:f.name,stage:xlStage,size:f.size,date:todayStr(),data:String(r.result).slice(0,400000)});done++;if(done===inp.files.length){saveDB();toast('تم استيراد '+done+' ملف(ات)');go('excel')}};
+    r.readAsDataURL(f);
+  });
+}
+function xlCopy(id){const f=DB.files.find(x=>x.id===id);DB.files.push({id:uid(),name:'نسخة من '+f.name,stage:f.stage,size:f.size,date:todayStr(),data:f.data});saveDB();toast('تمت النسخة');go('excel')}
+function xlDownload(id){const f=DB.files.find(x=>x.id===id);const a=document.createElement('a');a.href=f.data;a.download=f.name;a.click()}
+function xlTrash(id){const i=DB.files.findIndex(x=>x.id===id);DB.trash.push(DB.files[i]);DB.files.splice(i,1);saveDB();toast('نُقل إلى السلة');go('excel')}
+function xlRestore(id){const i=DB.trash.findIndex(x=>x.id===id);DB.files.push(DB.trash[i]);DB.trash.splice(i,1);saveDB();go('excel')}
+/* ---------- 17) تقييم المكتسبات أ/ب/ج/د ---------- */
+PAGES.acquisitions=function(){
+  const g=curGroup();
+  if(!g)return head('تقييم المكتسبات')+'<div class="card">أنشئ فوجاً أولاً.</div>';
+  const letters=['أ','ب','ج','د']; const cnt={'أ':0,'ب':0,'ج':0,'د':0};
+  g.pupils.forEach(p=>{const v=DB.acquisitions[g.id+'|'+p.id];if(v)cnt[v]++});
+  return head('تقييم المكتسبات (أ / ب / ج / د) — '+esc(g.name))
+  +'<div class="card" style="margin-bottom:1rem"><div class="row"><div><label>الفوج</label><select onchange="selGroupId=this.value;go(\'acquisitions\')">'+groupOptions(g.id)+'</select></div></div>'
+  +'<p style="margin-top:.6rem">'+letters.map(l=>'<span class="badge">المستوى '+l+': '+cnt[l]+'</span>').join(' ')+'</p>'
+  +'<p class="small muted">أ = تحكّم أقصى، ب = تحكّم مقبول، ج = تحكّم جزئي، د = تحكّم محدود (يحتاج دعماً ومعالجة).</p></div>'
+  +'<div class="card"><table><tr><th>الرقم</th><th>اللقب والاسم</th><th>مستوى التحكم في المكتسبات</th></tr>'
+  +g.pupils.map(p=>'<tr><td>'+p.num+'</td><td>'+esc(p.name)+'</td><td><div style="display:flex;gap:.3rem">'+letters.map(l=>'<button class="chip'+(DB.acquisitions[g.id+'|'+p.id]===l?' on':'')+'" onclick="acqSet(\''+p.id+'\',\''+l+'\')">'+l+'</button>').join('')+'</div></td></tr>').join('')+'</table></div>';
+function acqSet(pid,letter){const g=curGroup();DB.acquisitions[g.id+'|'+pid]=letter;saveDB();go('acquisitions')}
+};
+/* ---------- 18) المعدل السنوي والمعالجة ---------- */
+PAGES.annual=function(){
+  const g=curGroup();
+  if(!g)return head('المعدل السنوي والمعالجة')+'<div class="card">أنشئ فوجاً أولاً.</div>';
+  const max=maxMark(g), rows=g.pupils.map(p=>{
+    const gs=DB.grades.filter(x=>x.pupilId===p.id);
+    const avg=gs.length?gs.reduce((a,x)=>a+x.mark/(x.max||max)*max,0)/gs.length:null;
+    return {p,avg};
+  });
+  const need=rows.filter(r=>r.avg!=null&&r.avg<max/2);
+  return head('المعدل السنوي والمعالجة — '+esc(g.name))
+  +'<div class="card"><table><tr><th>الرقم</th><th>اللقب والاسم</th><th>المعدل العام /'+max+'</th><th>التقدير</th><th>الإجراء</th></tr>'
+  +rows.map(r=>'<tr><td>'+r.p.num+'</td><td>'+esc(r.p.name)+'</td><td>'+(r.avg==null?'—':r.avg.toFixed(2))+'</td><td>'+(r.avg==null?'—':appr(r.avg,max))+'</td><td>'+(r.avg!=null&&r.avg<max/2?'<span class="badge red">دعم ومعالجة</span>':r.avg!=null&&r.avg>=max*0.75?'<span class="badge green">تشجيع وتثمين</span>':'<span class="badge">متابعة عادية</span>')+'</td></tr>').join('')+'</table>'
+  +'<div style="margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn soft" onclick="printAnnual()">🖨️ طباعة كشف المعدلات</button><button class="btn ghost" onclick="toast(\'خطة المعالجة: حصص دعم أسبوعية للتلاميذ دون النصف، بأنشطة متدرجة وتقويم قصير كل أسبوعين\')">عرض خطة المعالجة</button></div>'
+  +(need.length?'<div class="warnbox" style="margin-top:.8rem">⚠️ '+need.length+' تلميذاً دون نصف المعدل يحتاجون دعماً: '+need.map(r=>esc(r.p.name)).join('، ')+'</div>':'')+'</div>';
+};
+function printAnnual(){
+  const g=curGroup(),max=maxMark(g);
+  printHTML('<h2 style="text-align:center">كشف المعدلات — '+esc(g.name)+'</h2><table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse"><tr><th>الرقم</th><th>اللقب والاسم</th><th>المعدل</th><th>التقدير</th></tr>'+g.pupils.map(p=>{const gs=DB.grades.filter(x=>x.pupilId===p.id);const a=gs.length?gs.reduce((s,x)=>s+x.mark/(x.max||max)*max,0)/gs.length:null;return '<tr><td>'+p.num+'</td><td>'+esc(p.name)+'</td><td>'+(a==null?'—':a.toFixed(2))+'</td><td>'+(a==null?'—':appr(a,max))+'</td></tr>'}).join('')+'</table>');
+}
+/* ---------- 19) إحصائيات مجالس الأقسام ---------- */
+PAGES.councils=function(){
+  const termStats=DB.groups.map(g=>{
+    const gs=DB.grades.filter(x=>x.groupId===g.id);
+    const avg=gs.length?gs.reduce((a,x)=>a+x.mark/(x.max||10)*100,0)/gs.length:0;
+    const succ=gs.length?gs.filter(x=>x.mark/(x.max||10)>=0.5).length/gs.length*100:0;
+    return {g,avg,succ,n:gs.length};
+  });
+  return head('إحصائيات مجالس الأقسام','<button class="btn" onclick="councilAdd()">+ محضر مجلس جديد</button>')
+  +'<div class="grid c2" style="margin-bottom:1rem">'+termStats.map(t=>'<div class="card"><h3>'+esc(t.g.name)+'</h3>'+ringSVG(t.succ)+'<p class="small muted" style="text-align:center">نسبة النجاح — المعدل العام '+t.avg.toFixed(1)+'% من '+t.n+' نقطة</p></div>').join('')+'</div>'
+  +'<div class="card"><h3>محاضر المجالس ('+DB.councils.length+')</h3>'
+  +(DB.councils.length?DB.councils.slice().reverse().map(c=>'<div style="border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.6rem"><b>'+esc(c.title)+'</b> <span class="badge">'+esc(c.date)+'</span><p class="small">'+esc(c.decisions)+'</p><button class="btn small soft" onclick="councilPrint(\''+c.id+'\')">🖨️ طباعة المحضر</button> <button class="btn small danger" onclick="DB.councils=DB.councils.filter(x=>x.id!==\''+c.id+'\');saveDB();go(\'councils\')">حذف</button></div>').join(''):'<p class="muted">لا محاضر بعد.</p>')+'</div>';
+};
+function councilAdd(){
+  openModal('<h3>محضر مجلس قسم جديد</h3><div style="margin-bottom:.6rem"><label>العنوان</label><input id="cnTitle" placeholder="مجلس قسم الفصل الأول — فوج…"></div><label>القرارات والتوصيات</label><textarea id="cnDec" rows="5"></textarea><div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn" onclick="DB.councils.push({id:uid(),title:document.getElementById(\'cnTitle\').value||\'مجلس قسم\',decisions:document.getElementById(\'cnDec\').value,date:todayStr()});saveDB();closeModal();go(\'councils\')">حفظ المحضر</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');
+}
+function councilPrint(id){const c=DB.councils.find(x=>x.id===id);printHTML('<h2 style="text-align:center">محضر مجلس قسم</h2><p style="text-align:center">'+esc(DB.settings.profile.school)+' — '+esc(c.date)+'</p><h3>'+esc(c.title)+'</h3><p>'+esc(c.decisions)+'</p><p>الأستاذ: '+esc(DB.settings.profile.name)+'</p>')}
+/* ---------- 20) الشهادات واستدعاءات الدعم والتوقيع ---------- */
+PAGES.certificates=function(){
+  const g=curGroup();
+  return head('الشهادات واستدعاءات الدعم')
+  +'<div class="tabs"><button class="on" data-tab="cert" onclick="certTab(this,\'cert\')">🎓 شهادات التفوق</button><button data-tab="call" onclick="certTab(this,\'call\')">📩 استدعاءات الدعم</button><button data-tab="sign" onclick="certTab(this,\'sign\')">✍️ التوقيع</button></div>'
+  +'<div id="certZone"><div class="card"><div class="row"><div><label>الفوج</label><select onchange="selGroupId=this.value;go(\'certificates\')">'+groupOptions(g?g.id:'')+'</select></div><div><label>عدد المتفوقين</label><select id="certN"><option>3</option><option selected>5</option><option>10</option></select></div><div style="flex:0 0 auto"><button class="btn" onclick="certPrint()">🖨️ طباعة شهادات المتفوقين</button></div></div>'
+  +'<p class="small muted" style="margin-top:.6rem">تُولَّد الشهادات تلقائياً لأعلى التلاميذ معدلاً في الفوج مع الترويسة الرسمية واسمك وتوقيعك.</p></div></div>';
+};
+function certTab(btn,tab){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
+  const z=document.getElementById('certZone'); const g=curGroup();
+  if(tab==='cert'){go('certificates');return}
+  if(tab==='call'){
+    const weak=g?g.pupils.filter(p=>{const a=pupilAvg(p.id);return a!=null&&a<5}):[];
+    z.innerHTML='<div class="card"><h3>استدعاءات حصص الدعم</h3>'+(weak.length?weak.map(p=>'<div class="fileitem" style="margin-bottom:.5rem"><span class="grow">📩 '+esc(p.name)+' — المعدل '+pupilAvg(p.id).toFixed(2)+'/10</span><button class="btn small" onclick="callPrint(\''+p.id+'\')">طباعة الاستدعاء</button></div>').join(''):'<p class="muted">لا تلاميذ دون النصف حالياً في هذا الفوج.</p>')+'</div>';
+  }
+  if(tab==='sign'){
+    z.innerHTML='<div class="card"><h3>لوحة التوقيع</h3><p class="small muted">وقّع بإصبعك أو الفأرة — يُحفظ التوقيع ويُستخدم في الشهادات والوثائق.</p><canvas id="sigPad" class="sigpad" width="640" height="220"></canvas><div style="display:flex;gap:.5rem;margin-top:.6rem"><button class="btn" onclick="sigSave()">حفظ التوقيع</button><button class="btn ghost" onclick="sigInit()">مسح وإعادة</button></div>'+(DB.settings.signature?'<p class="small">التوقيع المحفوظ حالياً:</p><img src="'+DB.settings.signature+'" alt="التوقيع المحفوظ" style="max-width:260px;border:1px solid var(--line);border-radius:8px;background:#fff">':'')+'</div>';
+    sigInit();
+  }
+}
+function certPrint(){
+  const g=curGroup(); if(!g){toast('لا فوج');return}
+  const n=+document.getElementById('certN').value;
+  const top=g.pupils.map(p=>({p,a:pupilAvg(p.id)})).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a).slice(0,n);
+  if(!top.length){toast('لا نقاط مرصودة بعد لهذا الفوج');return}
+  const prof=DB.settings.profile;
+  printHTML(top.map((x,i)=>'<div style="border:3px double #0e7a5f;padding:28px;text-align:center;page-break-after:always"><p>'+esc(prof.school)+' — ولاية '+esc(prof.wilaya)+'</p><h1 style="color:#0e7a5f">شهادة تفوق</h1><p>تُمنح هذه الشهادة للتلميذ(ة):</p><h2>'+esc(x.p.name)+'</h2><p>تقديراً لتفوقه في '+esc(g.name)+' بمعدل '+x.a.toFixed(2)+'/10 — المرتبة '+(i+1)+'</p><p style="margin-top:30px">الأستاذ: '+esc(prof.name)+'</p>'+(DB.settings.signature?'<img src="'+DB.settings.signature+'" style="max-width:150px">':'')+'</div>').join(''));
+}
+function callPrint(pid){
+  const g=curGroup(),p=g.pupils.find(x=>x.id===pid),prof=DB.settings.profile;
+  printHTML('<div style="border:2px solid #000;padding:20px"><h2 style="text-align:center">استدعاء لحصة دعم بيداغوجي</h2><p>'+esc(prof.school)+'</p><p>يُستدعى التلميذ(ة): <b>'+esc(p.name)+'</b> — '+esc(g.name)+'</p><p>لحضور حصة دعم ومعالجة بيداغوجية، وذلك لتعزيز مكتسباته ورفع مستواه. يُرجى من الولي متابعة الحضور.</p><p>الأستاذ: '+esc(prof.name)+' — التاريخ: '+todayStr()+'</p></div>');
+}
+let sigCtx=null;
+function sigInit(){
+  const cv=document.getElementById('sigPad'); if(!cv)return;
+  sigCtx=cv.getContext('2d'); sigCtx.lineWidth=2.4; sigCtx.lineCap='round'; sigCtx.strokeStyle='#123';
+  let down=false,lx=0,ly=0;
+  const pos=e=>{const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return [ (t.clientX-r.left)*cv.width/r.width,(t.clientY-r.top)*cv.height/r.height ]};
+  cv.onmousedown=e=>{down=true;[lx,ly]=pos(e)};
+  cv.onmousemove=e=>{if(!down)return;const [x,y]=pos(e);sigCtx.beginPath();sigCtx.moveTo(lx,ly);sigCtx.lineTo(x,y);sigCtx.stroke();[lx,ly]=[x,y]};
+  cv.onmouseup=()=>down=false;
+  cv.ontouchstart=e=>{down=true;[lx,ly]=pos(e);e.preventDefault()};
+  cv.ontouchmove=e=>{if(!down)return;const [x,y]=pos(e);sigCtx.beginPath();sigCtx.moveTo(lx,ly);sigCtx.lineTo(x,y);sigCtx.stroke();[lx,ly]=[x,y];e.preventDefault()};
+  cv.ontouchend=()=>down=false;
+}
+function sigSave(){const cv=document.getElementById('sigPad');DB.settings.signature=cv.toDataURL('image/png');saveDB();toast('حُفظ التوقيع ✓');certTab(document.querySelector('[data-tab="sign"]'),'sign')}
+/* ---------- 21) النوادي والجمعيات ---------- */
+const CLUB_FIELDS=['ثقافي','علمي','رياضي','فني','بيئي','إعلامي','اجتماعي'];
+PAGES.clubs=function(){
+  const presets=[
+    ['نادي القراءة والمطالعة','ثقافي'],['نادي العلوم والتجارب','علمي'],['النادي الرياضي المدرسي','رياضي'],['نادي الفنون التشكيلية','فني'],['النادي الأخضر للبيئة','بيئي']
+  ];
+  return head('النوادي والجمعيات')
+  +'<div class="card" style="margin-bottom:1rem"><h3>نماذج جاهزة — أنشئ بنقرة</h3><div style="display:flex;gap:.4rem;flex-wrap:wrap">'+presets.map(p=>'<button class="chip" onclick="clubPreset(\''+p[0]+'\',\''+p[1]+'\')">🏅 '+p[0]+'</button>').join('')+'</div></div>'
+  +'<div class="grid c2"><div class="card"><h3>نادٍ مخصص جديد</h3>'
+  +'<div class="row"><div><label>اسم النادي</label><input id="clName"></div><div><label>المشرف</label><input id="clSup" value="'+esc(DB.settings.profile.name)+'"></div></div>'
+  +'<div class="row" style="margin-top:.6rem"><div><label>المجال</label><select id="clField">'+CLUB_FIELDS.map(f=>'<option>'+f+'</option>').join('')+'</select></div><div><label>الشعار</label><input id="clMotto" placeholder="شعار النادي"></div></div>'
+  +'<div class="row" style="margin-top:.6rem"><div><label>يوم الاجتماع الأسبوعي</label><select id="clDay"><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option></select></div><div><label>الوقت</label><input id="clTime" type="time" value="13:30"></div></div>'
+  +'<div style="margin-top:.6rem"><label>الأهداف</label><textarea id="clGoals" rows="2"></textarea></div>'
+  +'<button class="btn" style="margin-top:.7rem" onclick="clubAdd()">إنشاء النادي</button></div>'
+  +'<div class="card"><h3>نواديّ ('+DB.clubs.length+')</h3>'+(DB.clubs.length?DB.clubs.map(c=>'<div style="border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.6rem"><b>🏅 '+esc(c.name)+'</b> <span class="badge">'+esc(c.field)+'</span><div class="small muted">المشرف: '+esc(c.sup)+' — '+esc(c.day)+' '+esc(c.time)+' — «'+esc(c.motto||'')+'»</div><p class="small">'+esc(c.goals||'')+'</p><button class="btn small danger" onclick="DB.clubs=DB.clubs.filter(x=>x.id!==\''+c.id+'\');saveDB();go(\'clubs\')">حذف</button></div>').join(''):'<p class="muted">لا نوادي بعد.</p>')+'</div></div>';
+};
+function clubPreset(name,field){DB.clubs.push({id:uid(),name,field,sup:DB.settings.profile.name,day:'الثلاثاء',time:'13:30',motto:'',goals:''});saveDB();toast('أُنشئ '+name);go('clubs')}
+function clubAdd(){
+  const name=document.getElementById('clName').value.trim(); if(!name){toast('أدخل اسم النادي');return}
+  DB.clubs.push({id:uid(),name,field:document.getElementById('clField').value,sup:document.getElementById('clSup').value,motto:document.getElementById('clMotto').value,day:document.getElementById('clDay').value,time:document.getElementById('clTime').value,goals:document.getElementById('clGoals').value});
+  saveDB(); toast('تم إنشاء النادي ✓'); go('clubs');
+}
+/* ---------- 22) المجتمع وإدارة المؤسسة ---------- */
+const WILAYAS=['أدرار','الشلف','الأغواط','أم البواقي','باتنة','بجاية','بسكرة','بشار','البليدة','البويرة','تمنراست','تبسة','تلمسان','تيارت','تيزي وزو','الجزائر','الجلفة','جيجل','سطيف','سعيدة','سكيكدة','سيدي بلعباس','عنابة','قالمة','قسنطينة','المدية','مستغانم','المسيلة','معسكر','ورقلة','وهران','البيض','إليزي','برج بوعريريج','بومرداس','الطارف','تندوف','تيسمسيلت','الوادي','خنشلة','سوق أهراس','تيبازة','ميلة','عين الدفلى','النعامة','عين تموشنت','غرداية','غليزان','تيميمون','برج باجي مختار','أولاد جلال','بني عباس','عين صالح','عين قزام','تقرت','جانت','المغير','المنيعة'];
+PAGES.community=function(){
+  const prof=DB.settings.profile;
+  return head('المجتمع وإدارة المؤسسة')
+  +'<div class="grid c2"><div class="card"><h3>🌍 الشبكة الوطنية للأساتذة — 58 ولاية</h3><div style="display:flex;gap:.3rem;flex-wrap:wrap;max-height:300px;overflow:auto">'+WILAYAS.map((w,i)=>'<button class="chip'+(w===prof.wilaya?' on':'')+'" onclick="toast(\'ولاية '+(i+1)+' — '+w+': مجتمع أساتذة نشط، شارك مذكراتك عبر مكتبة التبادل\')">'+(i+1)+'. '+w+'</button>').join('')+'</div></div>'
+  +'<div class="card"><h3>🏫 وضع مؤسستي</h3><p>المؤسسة: <b>'+esc(prof.school)+'</b></p><p>الولاية: <b>'+esc(prof.wilaya)+'</b> — الطور: '+esc(prof.stage)+'</p><p>الأفواج: '+DB.groups.length+' — التلاميذ: '+DB.groups.reduce((a,g)=>a+g.pupils.length,0)+'</p><p>النوادي: '+DB.clubs.length+' — المذكرات: '+DB.memos.length+'</p>'
+  +'<h3 style="margin-top:1rem">📚 مكتبة التبادل</h3><div class="row"><div><label>شارك مذكرة من مذكراتي</label><select id="exShare">'+DB.memos.filter(m=>m.mine).map(m=>'<option value="'+m.id+'">'+esc(m.title)+'</option>').join('')+'</select></div><div style="flex:0 0 auto"><button class="btn" onclick="exAdd()">نشر في المكتبة</button></div></div>'
+  +(DB.exchange.length?DB.exchange.map(x=>'<p class="small">📤 '+esc(x.title)+' — نُشرت '+esc(x.date)+'</p>').join(''):'<p class="muted small">لا منشورات بعد — المكتبة محلية على جهازك.</p>')
+  +'<h3 style="margin-top:1rem">🧑‍💼 لوحة المدير (نظرة شاملة)</h3><p class="small">حضور اليوم: '+Object.keys(DB.attendance).filter(k=>k.endsWith('|'+todayStr())).length+' فوج مسجّل — حصص الكراس: '+DB.notebook.length+' — أوراق مصححة: '+DB.papers.length+'</p></div></div>';
+};
+function exAdd(){const sel=document.getElementById('exShare');if(!sel.value){toast('لا مذكرة خاصة بك بعد');return}const m=DB.memos.find(x=>x.id===sel.value);DB.exchange.push({id:uid(),title:m.title,date:todayStr()});saveDB();toast('نُشرت في مكتبة التبادل');go('community')}
+/* ---------- 23) الأرشيف والنسخ والإعدادات ---------- */
+PAGES.settings=function(){
+  const s=DB.settings,p=s.profile;
+  return head('الأرشيف والنسخ الاحتياطي والإعدادات')
+  +'<div class="grid c2">'
+  +'<div class="card"><h3>👤 ملف الأستاذ</h3>'
+  +'<div class="row"><div><label>الاسم</label><input id="pfName" value="'+esc(p.name)+'"></div><div><label>الهاتف</label><input id="pfPhone" value="'+esc(p.phone||'')+'"></div></div>'
+  +'<div class="row" style="margin-top:.6rem"><div><label>المؤسسة</label><input id="pfSchool" value="'+esc(p.school)+'"></div><div><label>الولاية</label><input id="pfWilaya" value="'+esc(p.wilaya)+'"></div></div>'
+  +'<div class="row" style="margin-top:.6rem"><div><label>الطور</label><select id="pfStage"><option'+(p.stage==='ابتدائي'?' selected':'')+'>ابتدائي</option><option'+(p.stage==='متوسط'?' selected':'')+'>متوسط</option><option'+(p.stage==='ثانوي'?' selected':'')+'>ثانوي</option></select></div><div><label>المادة الرئيسية</label><input id="pfSubject" value="'+esc(p.subject)+'"></div></div>'
+  +'<button class="btn" style="margin-top:.7rem" onclick="pfSave()">حفظ الملف</button>'
+  +'<h3 style="margin-top:1.2rem">🎨 المظهر</h3><div style="display:flex;gap:.4rem;flex-wrap:wrap">'
+  +[['green','🟢 أخضر'],['blue','🔵 أزرق'],['maroon','🔴 عنابي'],['amber','🟠 كهرماني']].map(a=>'<button class="chip'+(s.accent===a[0]?' on':'')+'" onclick="DB.settings.accent=\''+a[0]+'\';saveDB(true);applySettings();go(\'settings\')">'+a[1]+'</button>').join('')
+  +'<button class="chip'+(s.dark?' on':'')+'" onclick="toggleDark();go(\'settings\')">🌙 الوضع الليلي</button></div>'
+  +'<div class="row" style="margin-top:.7rem"><div><label>الخط العربي</label><select onchange="DB.settings.font=this.value;saveDB(true);applySettings();toast(\'تم تغيير الخط\')"><option'+(s.font==='Cairo'?' selected':'')+'>Cairo</option><option'+(s.font==='Amiri'?' selected':'')+'>Amiri</option><option'+(s.font==='Tajawal'?' selected':'')+'>Tajawal</option></select></div>'
+  +'<div><label>استيراد خط خاص (TTF/WOFF)</label><input type="file" accept=".ttf,.woff,.woff2" onchange="fontImport(this)"></div></div>'
+  +'<h3 style="margin-top:1.2rem">🔑 تغيير كلمة المرور</h3><div class="row"><div><label>الجديدة</label><input type="password" id="pwNew"></div><div style="flex:0 0 auto"><button class="btn soft" onclick="pwChange()">تغيير</button></div></div></div>'
+  +'<div class="card"><h3>🤖 محرك الذكاء — Gemini</h3><label>مفتاح API (يبقى على جهازك فقط ويُرسل في الترويسة حصراً)</label><input type="password" id="gmKey" value="'+esc(s.geminiKey||'')+'" placeholder="AIza…"><button class="btn" style="margin-top:.6rem" onclick="DB.settings.geminiKey=document.getElementById(\'gmKey\').value.trim();saveDB(true);toast(\'حُفظ المفتاح على الجهاز ✓\')">حفظ المفتاح</button>'
+  +'<p class="small muted">النماذج: gemini-3.8-flash ثم gemini-3.5-flash-lite مع بدائل ومهلة 30 ثانية، وبديل محلي عند غياب المفتاح.</p>'
+  +'<h3 style="margin-top:1.2rem">💾 النسخ الاحتياطي الكامل</h3><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" onclick="backupExport()">⬇️ تصدير JSON</button><button class="btn ghost" onclick="document.getElementById(\'bkFile\').click()">⬆️ استعادة من ملف</button><input type="file" id="bkFile" accept=".json" style="display:none" onchange="backupImport(this)"><button class="btn soft" onclick="downloadHTML()">⬇️ تحميل نسخة HTML من المنصة</button></div>'
+  +'<p class="small muted" style="margin-top:.5rem">نسخ داخلية تلقائية محفوظة: '+((DB.backups||[]).length)+' / 20 '+(DB.backups&&DB.backups.length?'<button class="btn small ghost" onclick="backupRestoreLast()">استعادة آخر نسخة داخلية</button>':'')+'</p>'
+  +'<h3 style="margin-top:1.2rem">🗄️ أرشيف نهاية الفصل</h3><div style="display:flex;gap:.4rem;flex-wrap:wrap">'+['الفصل الأول','الفصل الثاني','الفصل الثالث','نهاية السنة'].map(t=>'<button class="chip" onclick="archiveTerm(\''+t+'\')">📦 أرشفة '+t+'</button>').join('')+'</div>'
+  +(DB.archives.length?DB.archives.map(a=>'<p class="small">📦 '+esc(a.term)+' — '+esc(a.date)+' ('+a.groups+' أفواج، '+a.grades+' نقطة)</p>').join(''):'')
+  +'<h3 style="margin-top:1.2rem">🔐 نقل مشفّر برمز (AES-256)</h3><div class="row"><div><label>رمز النقل</label><input id="trCode" placeholder="اختر رمزاً قوياً"></div><div style="flex:0 0 auto"><button class="btn soft" onclick="transferExport()">تصدير مشفّر</button></div></div>'
+  +'<div class="row" style="margin-top:.5rem"><div><label>ملف مشفّر للاستيراد</label><input type="file" id="trFile" accept=".enc.json"></div><div style="flex:0 0 auto"><button class="btn ghost" onclick="transferImport()">فك واستيراد</button></div></div>'
+  +'<p class="small muted">صلاحية الرمز 15 دقيقة من لحظة التصدير — بعدها يُرفض فك التشفير.</p></div></div>';
+};
+function pfSave(){const p=DB.settings.profile;p.name=document.getElementById('pfName').value;p.phone=document.getElementById('pfPhone').value;p.school=document.getElementById('pfSchool').value;p.wilaya=document.getElementById('pfWilaya').value;p.stage=document.getElementById('pfStage').value;p.subject=document.getElementById('pfSubject').value;saveDB();toast('حُفظ ملف الأستاذ ✓')}
+async function pwChange(){
+  if(!session||session.role==='guest'){toast('الزائر لا يملك كلمة مرور');return}
+  const np=document.getElementById('pwNew').value; if(np.length<4){toast('كلمة المرور قصيرة');return}
+  const u=DB.users.find(x=>x.id===session.id); if(u){u.pass=await sha256(np);saveDB(true);toast('تم تغيير كلمة المرور ✓')}
+}
+function fontImport(inp){
+  const f=inp.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{const st=document.createElement('style');st.textContent='@font-face{font-family:"ImportedFont";src:url('+r.result+')}';document.head.appendChild(st);DB.settings.font='ImportedFont';saveDB(true);applySettings();toast('تم استيراد الخط وتطبيقه لهذه الجلسة')};
+  r.readAsDataURL(f);
+}
+function backupExport(){
+  const clean=JSON.parse(JSON.stringify(DB)); clean.settings.geminiKey=''; clean.users=(clean.users||[]).map(u=>({name:u.name,user:u.user,role:u.role,stage:u.stage,subject:u.subject}));
+  download('نسخة-احتياطية-المنصة.json',JSON.stringify(clean,null,1),'application/json'); toast('تم تصدير النسخة (بدون المفتاح وكلمات المرور)');
+}
+function backupImport(inp){
+  const f=inp.files[0]; if(!f)return; const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.groups)throw 0;const keepKey=DB.settings.geminiKey,keepUsers=DB.users;DB=Object.assign(defaultDB(),d);DB.settings.geminiKey=keepKey;if(!DB.users||!DB.users.length)DB.users=keepUsers;saveDB(true);applySettings();buildNav();toast('تمت الاستعادة ✓');go('dashboard')}catch(e){toast('ملف نسخة غير صالح')}};
+  r.readAsText(f);
+}
+function backupRestoreLast(){
+  if(!DB.backups||!DB.backups.length){toast('لا نسخ داخلية');return}
+  confirmBox('استعادة آخر نسخة داخلية؟ ستُستبدل البيانات الحالية.',doRestoreLast); return;}
+function doRestoreLast(){
+  const keep=DB.settings.geminiKey; DB=JSON.parse(DB.backups[0].data); DB.settings.geminiKey=keep; saveDB(true); applySettings(); buildNav(); toast('تمت الاستعادة'); go('dashboard');
+}
+function downloadHTML(){download('منصة-الأستاذ-الشاملة-غلوج-يوسف.html','<!doctype html>\n'+document.documentElement.outerHTML,'text/html;charset=utf-8');toast('تم تحميل نسخة HTML من المنصة')}
+function archiveTerm(term){DB.archives.push({id:uid(),term,date:todayStr(),groups:DB.groups.length,grades:DB.grades.length});saveDB();toast('تمت أرشفة '+term+' ✓');go('settings')}
+async function aesKeyFromCode(code,salt){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function transferExport(){
+  const code=document.getElementById('trCode').value; if(code.length<4){toast('اختر رمزاً من 4 أحرف فأكثر');return}
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await aesKeyFromCode(code,salt);
+  const clean=JSON.parse(JSON.stringify(DB)); clean.settings.geminiKey=''; clean.users=[];
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(clean)));
+  const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+  download('نقل-مشفّر.enc.json',JSON.stringify({v:1,exp:Date.now()+15*60000,salt:b64(salt),iv:b64(iv),data:b64(ct)}),'application/json');
+  toast('تم التصدير المشفّر — صالح 15 دقيقة');
+}
+async function transferImport(){
+  const f=document.getElementById('trFile').files[0], code=document.getElementById('trCode').value;
+  if(!f){toast('اختر الملف المشفّر');return}
+  try{
+    const j=JSON.parse(await f.text());
+    if(Date.now()>j.exp){toast('انتهت صلاحية الرمز (15 دقيقة) — أعد التصدير');return}
+    const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    const key=await aesKeyFromCode(code,ub(j.salt));
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(j.iv)},key,ub(j.data));
+    const d=JSON.parse(new TextDecoder().decode(pt));
+    const keepKey=DB.settings.geminiKey,keepUsers=DB.users; DB=Object.assign(defaultDB(),d); DB.settings.geminiKey=keepKey; DB.users=keepUsers;
+    saveDB(true); applySettings(); buildNav(); toast('تم الاستيراد المشفّر ✓'); go('dashboard');
+  }catch(e){toast('فشل فك التشفير — تحقق من الرمز والملف')}
+}
+/* ---------- المشاركون ---------- */
+PAGES.participants=function(){
+  if(!session||session.role!=='admin')return head('المشاركون')+'<div class="card">هذا القسم متاح لحساب الإدارة في هذا الجهاز.</div>';
+  return head('المشاركون — حسابات هذا الجهاز')
+  +'<div class="card"><input id="ptQ" placeholder="🔍 بحث بالاسم أو اسم المستخدم…" oninput="ptRender(this.value)" style="margin-bottom:.7rem"><div id="ptList"></div>'
+  +'<div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn soft" onclick="ptExport()">تصدير CSV</button><button class="btn ghost" onclick="window.print()">🖨️ طباعة</button></div></div>';
+};
+INITS.participants=function(){ptRender('')};
+function ptRender(q){
+  const el=document.getElementById('ptList'); if(!el)return;
+  el.innerHTML=DB.users.filter(u=>!q||u.name.includes(q)||u.user.includes(q)).map(u=>'<div class="fileitem" style="margin-bottom:.5rem"><span class="grow">👤 <b>'+esc(u.name)+'</b> — '+esc(u.user)+' <span class="badge">'+(u.role==='admin'?'إدارة':'أستاذ')+'</span> <span class="badge">'+esc(u.stage||'')+'</span> '+esc(u.subject||'')+'</span>'+(u.id!==session.id?'<button class="btn small danger" onclick="DB.users=DB.users.filter(x=>x.id!==\''+u.id+'\');saveDB(true);ptRender(\'\')">حذف</button>':'<span class="badge green">حسابك</span>')+'</div>').join('')||'<p class="muted">لا مشاركون.</p>';
+}
+function ptExport(){let csv='الاسم;اسم المستخدم;الدور;الطور;المادة\n';DB.users.forEach(u=>{csv+=u.name+';'+u.user+';'+(u.role==='admin'?'إدارة':'أستاذ')+';'+(u.stage||'')+';'+(u.subject||'')+'\n'});download('المشاركون.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
+/* ---------- 25) دروس فيديو — مركز إرشادي ---------- */
+PAGES.videos=function(){
+  const guides=[
+    ['البدء السريع بالمنصة','أنشئ فوجك الأول من «الأفواج التربوية» بلصق أسماء التلاميذ سطراً بسطر، أو جرّب «فوج تجريبي بنقرة». بعدها اختر الفوج من لوحة التحكم وابدأ «الحصة الآن».'],
+    ['رصد النقاط ومسح الكشوف','من «سجل النقاط» اختر نوع التقييم والمادة ثم أدخل النقاط مباشرة في الجدول — الحفظ تلقائي. زر «مسح كشف النقاط» يعرض صورة الكشف بجانب الجدول لتنقل منها بدقة، وأي قراءة ذكية تبقى بانتظار اعتمادك.'],
+    ['الحضور اليومي بلا عناء','«الحصة الآن» تجمع الغياب والمشاركة في شاشة واحدة بضغطة لكل تلميذ، وقسم «الحضور والتقويم» يعطيك تقارير يومية وتنبيهاً عند تكرار الغياب 3 أيام.'],
+    ['الكراس اليومي الرسمي','سجّل كل حصة بعنوان الدرس والأهداف والغيابات، وصدّر الكراس كاملاً بصيغة Word رسمية أو اطبع أي حصة منفردة.'],
+    ['تحضير مذكرة بالذكاء','ورشة من أربع خطوات: الاختيار، التفاصيل والسياق، المعاينة والتعديل، ثم التصدير Word أو طباعة. فعّل مفتاح Gemini من الإعدادات لذكاء كامل، أو اعتمد التوليد المحلي.'],
+    ['المصحح الآلي بسلّم متماسك','ابنِ سلّم التصحيح أولاً وسيتحقق لك من مساواة مجموع التمارين للسلم (/10 أو /20)، ثم صحّح الأوراق — النقطة النهائية دائماً باعتمادك أنت.'],
+    ['القرص الدوار والمنافسات','من «التعلم النشط» أدر قرص اختيار التلاميذ مع نطق الاسم، أو أطلق منافسة فرق بأسئلة سريعة ولوحة نقاط حية.'],
+    ['النسخ الاحتياطي والنقل الآمن','صدّر نسخة JSON كاملة من الإعدادات، أو انقل بياناتك بين جهازين بملف مشفّر AES-256 برمز صالح 15 دقيقة فقط. بياناتك لا تغادر جهازك إلا بملف تصنعه أنت.']
+  ];
+  return head('دروس فيديو — المركز الإرشادي')
+  +'<div class="notice" style="margin-bottom:1rem">🎬 شروحات إرشادية مكتوبة داخل المنصة ترافقك خطوة بخطوة في كل قسم — تعمل دون اتصال.</div>'
+  +'<div class="grid c2">'+guides.map((g,i)=>'<div class="card"><span class="badge">الدرس '+(i+1)+'</span><h3 style="margin-top:.5rem">▶️ '+g[0]+'</h3><p class="small">'+g[1]+'</p></div>').join('')+'</div>';
+};
+/* =================== الإقلاع =================== */
+loadDB();
+(function boot(){
+  const sid=sessionStorage.getItem('ghloudj_session');
+  if(sid){const u=DB.users.find(x=>x.id===sid); if(u){startSession(u);return}}
+  applySettings();
+})();
+</script>
+</body>
+</html>
