@@ -149,6 +149,10 @@ canvas#wheel{max-width:92vw;height:auto}
 .deskseat{border:1.5px dashed var(--line);border-radius:9px;padding:.4rem .3rem;text-align:center;font-size:.78rem;background:var(--surface);cursor:pointer;min-height:4.6rem}
 .deskseat b{display:block;font-size:.82rem}
 .deskseat canvas,.deskseat img{margin:.2rem auto 0;display:block}
+.gtoggle{border:none;border-radius:999px;padding:.18rem .65rem;font-size:.75rem;font-weight:700;cursor:pointer;color:#fff;font-family:inherit;line-height:1.5}
+.gtoggle.gm{background:#0284c7}
+.gtoggle.gf{background:#db2777}
+.gbadge{font-size:.65rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:.05rem .45rem;color:var(--muted);vertical-align:middle}
 .boardbar{text-align:center;background:#123528;color:#fff;border-radius:10px;padding:.55rem;font-weight:800;margin-bottom:.4rem}
 .teacherbar{text-align:center;background:var(--accent-soft);color:var(--accent2);border-radius:10px;padding:.45rem;font-weight:800;margin-bottom:.8rem}
 input[type=range]{width:100%;accent-color:var(--accent)}
@@ -1043,19 +1047,19 @@ PAGES.seating=function(){
   let body='';
   if(seatTab==='plan'){
     const order=seatOrder(g);
-    const desks=[]; for(let i=0;i<order.length;i+=2)desks.push(order.slice(i,i+2));
+    const desks=seatDesks(g,order);
     const perRow=Math.max(1,Math.ceil(desks.length/seatCfg.rows));
     let rowsHtml='';
     for(let r=0;r<seatCfg.rows;r++){
       const rd=desks.slice(r*perRow,(r+1)*perRow); if(!rd.length)break;
-      rowsHtml+='<div class="deskgrid" style="grid-template-columns:repeat('+Math.min(seatCfg.tables,rd.length)+',1fr);margin-bottom:.7rem">'+rd.map(d=>'<div class="desk"><div class="seats2">'+d.map(pid=>{const p=g.pupils.find(x=>x.id===pid);if(!p)return '';return '<div class="deskseat" onclick="seatMenu(\''+p.id+'\')"><b>'+esc(p.name)+'</b><span class="muted">رقمنة: '+esc(pupilCode(p))+'</span>'+(seatCfg.showQR?'<span data-qr="'+esc(qrText(g,p))+'"></span>':'')+'<div class="small">'+(genderOf(g,p)==='أنثى'?'👧 بنت':'👦 ولد')+'</div></div>'}).join('')+'</div></div>').join('')+'</div>';
+      rowsHtml+='<div class="deskgrid" style="grid-template-columns:repeat('+Math.min(seatCfg.tables,rd.length)+',1fr);margin-bottom:.7rem">'+rd.map(d=>'<div class="desk"><div class="seats2">'+d.map(pid=>{const p=g.pupils.find(x=>x.id===pid);if(!p)return '';return '<div class="deskseat" onclick="seatMenu(\''+p.id+'\')"><b>'+esc(p.name)+'</b><span class="muted">رقمنة: '+esc(pupilCode(p))+'</span>'+(seatCfg.showQR?'<span data-qr="'+esc(qrText(g,p))+'"></span>':'')+'<div class="small" style="margin-top:.25rem"><button type="button" class="gtoggle '+(genderCode(g,p)==='F'?'gf':'gm')+'" onclick="event.stopPropagation();seatToggleGenderCard(\''+p.id+'\')" title="تبديل الجنس يدوياً — يُحفظ فوراً ويعيد ترتيب المقاعد">'+(genderCode(g,p)==='F'?'👧 بنت':'👦 ولد')+'</button>'+(genderManual(g,p)?' <span class="gbadge">يدوي</span>':'')+'</div></div>'}).join('')+'</div></div>').join('')+'</div>';
     }
     body='<div class="card"><div class="boardbar">📋 السبورة</div><div class="teacherbar">🧑‍🏫 طاولة الأستاذ</div>'
     +'<div class="row" style="margin-bottom:.7rem"><div><label>عدد الصفوف</label><select onchange="seatCfg.rows=+this.value;go(\'seating\')">'+[2,3,4].map(n=>'<option'+(seatCfg.rows===n?' selected':'')+'>'+n+'</option>').join('')+'</select></div>'
     +'<div><label>طاولات في الصف</label><select onchange="seatCfg.tables=+this.value;go(\'seating\')">'+[3,4,5].map(n=>'<option'+(seatCfg.tables===n?' selected':'')+'>'+n+'</option>').join('')+'</select></div>'
     +'<div style="flex:0 0 auto"><label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" class="big" '+(seatCfg.showQR?'checked':'')+' onchange="seatCfg.showQR=this.checked;go(\'seating\')"> إظهار QR</label></div></div>'
     +rowsHtml
-    +'<p class="small muted">تلميذان في كل طاولة، ولد مع ولد وبنت مع بنت. اضغط أي مقعد لتكبير QR أو تبديل الجنس أو إجراءات سريعة.</p>'
+    +'<p class="small muted">تلميذان في كل طاولة، ولد مع ولد وبنت مع بنت، والجنس يُستنتج تلقائياً من الاسم. الزر الملوّن في كل مقعد (سماوي: ولد — وردي: بنت) يبدّل الجنس يدوياً ويحفظ التجاوز فوراً ويعيد ترتيب المقاعد، وتظهر كلمة «يدوي» بجانبه عند ضبطه يدوياً. اضغط أي مقعد لتكبير QR وإجراءات سريعة.</p>'
     +'<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn soft" onclick="seatShuffle()">🔀 تبديل المقاعد</button><button class="btn ghost" onclick="seatByCode()">↕️ ترتيب حسب ملف الرقمنة</button><button class="btn ghost" onclick="seatPrint()">🖨️ طباعة A4</button><button class="btn ghost" onclick="seatCfg.showQR=!seatCfg.showQR;go(\'seating\')">🔳 إظهار QR</button></div></div>';
   }else{
     const logs=DB.notebook.filter(n=>n.groupId===g.id&&n.section!==undefined);
@@ -1071,11 +1075,39 @@ PAGES.seating=function(){
   +'<div class="tabs"><button class="'+(seatTab==='plan'?'on':'')+'" onclick="seatTab=\'plan\';go(\'seating\')">🪑 مخطط الجلوس</button><button class="'+(seatTab==='daily'?'on':'')+'" onclick="seatTab=\'daily\';go(\'seating\')">📓 الدفتر اليومي</button></div>'+body;
 };
 INITS.seating=function(){document.querySelectorAll('[data-qr]').forEach(el=>qrInto(el,el.getAttribute('data-qr'),54))};
-const GIRL_NAMES=['سارة','خديجة','مريم','نور الهدى','أسماء','إيمان','لينا','هبة','فاطمة','أمينة','ريم','ياسمين','حياة','سيرين','ملاك','تلميذة'];
-function genderOf(g,p){
-  if(DB.genders[g.id+'|'+p.id])return DB.genders[g.id+'|'+p.id];
-  if(p.gender)return p.gender;
-  return GIRL_NAMES.some(n=>p.name.indexOf(n)>=0)?'أنثى':'ذكر';
+/* استنتاج الجنس كما في الأصل: (أ) تجاوز يدوي محفوظ في localStorage بمفتاح alfateh_gender_<classId> كخريطة {studentId:"M"|"F"} وله الأولوية، (ب) اللقب «تلميذة»/«تلميذ»، (ج) الاسم كاملاً في قائمة البنات k، (د) أول كلمة في k أو انتهاء الاسم الأول بـ«ة/اء» ما لم يكن من الاستثناءات الذكورية، وإلا ذكر */
+const GIRL_NAMES_K=['سارة','مريم','إيناس','ايناس','نور الهدى','نورهدى','أمينة','امينة','فاطمة','خديجة','عائشة','آية','اية','إيمان','ايمان','سلمى','ليلى','هدى','رانية','ريم','ملاك','شيماء','نسرين','سهام','وفاء','حنان','سعاد','نور','بشرى','رحمة','أميرة','اميرة','ياسمين','منال','إكرام','اكرام','رقية','صفية','هاجر','أسماء','اسماء','آسيا','اسيا','زينب','كوثر','أحلام','احلام','سمية','سندس','جنة','جيهان','لينة','لينا','تسنيم','دعاء','ريان','ريمة','مروة','مروى','نهاد','نجلاء','نادية','سلسبيل','سجى','رحاب','رشا','رزان','ربى','رباب','بسمة','بشرى','بهية','أروى','اروى','أريج','اريج','أماني','اماني','إلهام','الهام','إسراء','اسراء','إيمان','أنفال','انفال','تقوى','جميلة','حبيبة','حليمة','حياة','خولة','دنيا','ذكرى','رجاء','روضة','ريحانة','زهرة','زهور','سامية','سلاف','سناء','شهرزاد','شروق','صباح','صبرينة','صونية','ضحى','عبير','عفاف','عفراء','غزلان','غنية','فتيحة','فريدة','فضيلة','فيروز','كريمة','لبنى','لمياء','لويزة','مليكة','منى','مونية','نبيلة','نصيرة','نعيمة','نوال','نورة','هالة','هنية','هند','وردة','وسام','وئام','ولاء','يسرى','يمينة'];
+const MALE_NAME_EXCEPTIONS=['حمزة','أسامة','اسامة','معاوية','طلحة','عبيدة','قتادة','زكريا'];
+function genderOverrides(classId){try{const o=JSON.parse(localStorage.getItem('alfateh_gender_'+classId)||'{}');return (o&&typeof o==='object')?o:{}}catch(e){return {}}}
+function inferGenderCode(name){
+  const n=String(name||'').trim().replace(/\s+/g,' ');
+  if(!n)return 'M';
+  if(n.indexOf('تلميذة')>=0)return 'F';
+  if(n.indexOf('تلميذ')>=0)return 'M';
+  if(GIRL_NAMES_K.indexOf(n)>=0)return 'F';
+  const first=n.split(' ')[0];
+  if(GIRL_NAMES_K.indexOf(first)>=0)return 'F';
+  if(MALE_NAME_EXCEPTIONS.indexOf(first)>=0||MALE_NAME_EXCEPTIONS.indexOf(n)>=0)return 'M';
+  if(/ة$/.test(first)||/اء$/.test(first))return 'F';
+  return 'M';
+}
+function genderCode(g,p){
+  const ov=genderOverrides(g.id);
+  if(ov[p.id]==='M'||ov[p.id]==='F')return ov[p.id];
+  const legacy=DB.genders[g.id+'|'+p.id];
+  if(legacy)return legacy==='أنثى'?'F':'M';
+  return inferGenderCode(p.name);
+}
+function genderManual(g,p){
+  const ov=genderOverrides(g.id);
+  if(ov[p.id]==='M'||ov[p.id]==='F')return true;
+  return !!DB.genders[g.id+'|'+p.id];
+}
+function genderOf(g,p){return genderCode(g,p)==='F'?'أنثى':'ذكر'}
+function setGenderOverride(g,p,code){
+  const ov=genderOverrides(g.id); ov[p.id]=code;
+  try{localStorage.setItem('alfateh_gender_'+g.id,JSON.stringify(ov))}catch(e){}
+  if(DB.genders[g.id+'|'+p.id])delete DB.genders[g.id+'|'+p.id];
 }
 function seatPairs(g){
   const boys=g.pupils.filter(p=>genderOf(g,p)==='ذكر'), girls=g.pupils.filter(p=>genderOf(g,p)==='أنثى');
@@ -1083,6 +1115,14 @@ function seatPairs(g){
   const pairUp=list=>{for(let i=0;i<list.length;i+=2){out.push(list[i].id);if(list[i+1])out.push(list[i+1].id)}};
   pairUp(boys); pairUp(girls);
   return out;
+}
+function seatDesks(g,order){
+  const desks=[]; let cur=[], curG=null;
+  order.forEach(id=>{const p=g.pupils.find(x=>x.id===id); if(!p)return; const gd=genderCode(g,p);
+    if(cur.length===2||(cur.length&&gd!==curG)){desks.push(cur);cur=[];}
+    if(!cur.length)curG=gd; cur.push(id);});
+  if(cur.length)desks.push(cur);
+  return desks;
 }
 function seatOrder(g){
   let o=DB.seating[g.id];
@@ -1107,21 +1147,27 @@ function seatByCode(){
 }
 function seatMenu(pid){
   const g=curGroup(),p=g.pupils.find(x=>x.id===pid);
-  openModal('<h3 style="text-align:center">'+esc(p.name)+'</h3><p class="small muted" style="text-align:center">رقم الرقمنة: '+esc(pupilCode(p))+' — الجنس الحالي: '+genderOf(g,p)+'</p><div id="seatQrBig" style="display:flex;justify-content:center"></div>'
+  openModal('<h3 style="text-align:center">'+esc(p.name)+'</h3><p class="small muted" style="text-align:center">رقم الرقمنة: '+esc(pupilCode(p))+' — الجنس الحالي: '+genderOf(g,p)+(genderManual(g,p)?' (يدوي)':' (تلقائي)')+'</p><div id="seatQrBig" style="display:flex;justify-content:center"></div>'
   +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;justify-content:center"><button class="btn soft" onclick="seatToggleGender(\''+pid+'\')">تبديل الجنس</button><button class="btn ghost" onclick="closeModal();attTab=\'qr\';selGroupId=\''+g.id+'\';go(\'attendance\')">بطاقة QR كاملة</button><button class="btn ghost" onclick="closeModal()">إغلاق</button></div>');
   qrInto(document.getElementById('seatQrBig'),qrText(g,p),180);
 }
 function seatToggleGender(pid){
-  const g=curGroup(),p=g.pupils.find(x=>x.id===pid);
-  DB.genders[g.id+'|'+pid]=genderOf(g,p)==='ذكر'?'أنثى':'ذكر';
+  const g=curGroup(),p=g.pupils.find(x=>x.id===pid); if(!p)return;
+  setGenderOverride(g,p,genderCode(g,p)==='M'?'F':'M');
   DB.seating[g.id]=seatPairs(g);
-  saveDB(); closeModal(); toast('تم تبديل الجنس وإعادة ترتيب المقاعد'); go('seating');
+  saveDB(); closeModal(); toast('تم تبديل الجنس يدوياً وإعادة ترتيب المقاعد'); go('seating');
+}
+function seatToggleGenderCard(pid){
+  const g=curGroup(),p=g.pupils.find(x=>x.id===pid); if(!p)return;
+  setGenderOverride(g,p,genderCode(g,p)==='M'?'F':'M');
+  DB.seating[g.id]=seatPairs(g);
+  saveDB(); toast('تم تبديل جنس «'+p.name+'» يدوياً وإعادة ترتيب المقاعد'); go('seating');
 }
 function seatPrint(){
   const g=curGroup(),order=seatOrder(g);
   const pa=document.getElementById('printArea');
   pa.innerHTML='<h2 style="text-align:center">مخطط الجلوس — '+esc(g.name)+'</h2><div style="text-align:center;border:2px solid #000;padding:6px;font-weight:bold;margin-bottom:6px">السبورة</div><div style="text-align:center;border:1px solid #000;padding:4px;margin-bottom:10px">طاولة الأستاذ</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">'
-  +(function(){let h='';for(let i=0;i<order.length;i+=2){const a=g.pupils.find(x=>x.id===order[i]),b=g.pupils.find(x=>x.id===order[i+1]);h+='<div style="border:1.5px solid #000;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px"><div style="text-align:center"><b>'+esc(a?a.name:'')+'</b><br><span>رقمنة: '+esc(a?pupilCode(a):'')+'</span><div class="pqr" data-t="'+esc(a?qrText(g,a):'')+'"></div></div><div style="text-align:center"><b>'+esc(b?b.name:'—')+'</b>'+(b?'<br><span>رقمنة: '+esc(pupilCode(b))+'</span><div class="pqr" data-t="'+esc(qrText(g,b))+'"></div>':'')+'</div></div>'}return h})()
+  +(function(){let h='';seatDesks(g,order).forEach(d=>{const a=g.pupils.find(x=>x.id===d[0]),b=g.pupils.find(x=>x.id===d[1]);h+='<div style="border:1.5px solid #000;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px"><div style="text-align:center"><b>'+esc(a?a.name:'')+'</b><br><span>رقمنة: '+esc(a?pupilCode(a):'')+'</span>'+(a?'<br><span>'+(genderOf(g,a)==='أنثى'?'بنت':'ولد')+(genderManual(g,a)?' — يدوي':'')+'</span>':'')+'<div class="pqr" data-t="'+esc(a?qrText(g,a):'')+'"></div></div><div style="text-align:center"><b>'+esc(b?b.name:'—')+'</b>'+(b?'<br><span>رقمنة: '+esc(pupilCode(b))+'</span><br><span>'+(genderOf(g,b)==='أنثى'?'بنت':'ولد')+(genderManual(g,b)?' — يدوي':'')+'</span><div class="pqr" data-t="'+esc(qrText(g,b))+'"></div>':'')+'</div></div>'});return h})()
   +'</div><p>الأستاذ: '+esc(DB.settings.profile.name)+' — '+esc(DB.settings.profile.school)+'</p>';
   pa.querySelectorAll('.pqr').forEach(el=>qrInto(el,el.getAttribute('data-t'),64));
   window.print();
