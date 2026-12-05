@@ -6,6 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>منصة الأستاذ الشاملة – غلوج يوسف</title>
+<meta name="description" content="منصة الأستاذ الشاملة – غلوج يوسف: حضور وتقويم مستمر وسجل نقاط ومخطط جلوس ومجالس وشهادات ومكتبة تبادل، مجانية ومفتوحة بلا اشتراك.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:title" content="منصة الأستاذ الشاملة – غلوج يوسف">
+<meta property="og:description" content="منصة الأستاذ الشاملة – غلوج يوسف: حضور وتقويم مستمر وسجل نقاط ومخطط جلوس ومجالس وشهادات، مجانية ومفتوحة بلا اشتراك.">
+<meta property="og:url" content="https://terreyoucef-hue.github.io/manassa-chamila-ghloudj-youssef/">
+<meta property="og:site_name" content="منصة الأستاذ غلوج يوسف">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"منصة الأستاذ الشاملة – غلوج يوسف","url":"https://terreyoucef-hue.github.io/manassa-chamila-ghloudj-youssef/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ar","description":"منصة الأستاذ الشاملة – غلوج يوسف: حضور وتقويم مستمر وسجل نقاط ومخطط جلوس ومجالس وشهادات، مجانية ومفتوحة بلا اشتراك.","offers":{"@type":"Offer","price":"0","priceCurrency":"DZD"},"author":{"@type":"Person","name":"الأستاذ غلوج يوسف"}}</script>
+
 <style>
 :root{
   --accent:#0e7a5f; --accent2:#0a5c48; --accent-soft:#e3f2ec;
@@ -55,8 +64,8 @@ th{background:var(--surface2);font-weight:700}
 td input{border:0;background:transparent;padding:.2rem;text-align:center}
 .badge{display:inline-block;padding:.1rem .55rem;border-radius:99px;font-size:.75rem;font-weight:700;background:var(--accent-soft);color:var(--accent2)}
 .badge.red{background:#fbe7e4;color:var(--danger)}
-.badge.amber{background:#faf0da;color:var(--warn)}
-.badge.green{background:#e2f4e8;color:var(--ok)}
+.badge.amber{background:#faf0da;color:#8a5200}
+.badge.green{background:#e2f4e8;color:#14663a}
 .muted{color:var(--muted)} .small{font-size:.85rem}
 .stat{text-align:center}
 .stat .num{font-size:2rem;font-weight:800;color:var(--accent);line-height:1.2}
@@ -137,9 +146,9 @@ canvas#wheel{max-width:92vw;height:auto}
 .fileitem .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ===== أقسام المطابقة الكاملة ===== */
 .stbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:.25rem .7rem;font-weight:700;font-size:.82rem;min-height:2.1rem}
-.stbtn.on[data-s="حاضر"]{background:#1e8e4f;border-color:#1e8e4f;color:#fff}
+.stbtn.on[data-s="حاضر"]{background:#177245;border-color:#177245;color:#fff}
 .stbtn.on[data-s="غائب"]{background:#c0392b;border-color:#c0392b;color:#fff}
-.stbtn.on[data-s="متأخر"]{background:#d97c06;border-color:#d97c06;color:#fff}
+.stbtn.on[data-s="متأخر"]{background:#9a5b03;border-color:#9a5b03;color:#fff}
 .stbtn.on[data-s="معفي"]{background:#7a4fb3;border-color:#7a4fb3;color:#fff}
 .stbtn.on[data-s="مبرر"]{background:#7a4fb3;border-color:#7a4fb3;color:#fff}
 .timer{font-size:3rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--accent2);line-height:1.15}
@@ -158,9 +167,9 @@ canvas#wheel{max-width:92vw;height:auto}
 input[type=range]{width:100%;accent-color:var(--accent)}
 input[type=checkbox].big{width:1.25rem;height:1.25rem;accent-color:var(--accent)}
 .acqbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:9px;min-width:2.3rem;min-height:2.3rem;font-weight:800;font-size:1rem}
-.acqbtn.on[data-l="أ"]{background:#1e8e4f;border-color:#1e8e4f;color:#fff}
+.acqbtn.on[data-l="أ"]{background:#177245;border-color:#177245;color:#fff}
 .acqbtn.on[data-l="ب"]{background:#1d6fb8;border-color:#1d6fb8;color:#fff}
-.acqbtn.on[data-l="ج"]{background:#d97c06;border-color:#d97c06;color:#fff}
+.acqbtn.on[data-l="ج"]{background:#9a5b03;border-color:#9a5b03;color:#fff}
 .acqbtn.on[data-l="د"]{background:#c0392b;border-color:#c0392b;color:#fff}
 .certcard{border:3px double var(--accent);border-radius:14px;padding:1.1rem;text-align:center;background:var(--surface)}
 .qrcard{border:1.5px solid var(--line);border-radius:12px;padding:.7rem;text-align:center;background:var(--surface)}
@@ -169,6 +178,18 @@ video.qrscan{width:100%;border-radius:12px;background:#000}
 .kbd{font-variant-numeric:tabular-nums}
 td input.markin{border:1px solid var(--line);border-radius:8px;background:var(--surface);width:5.2rem;text-align:center;padding:.3rem}
 td input.markin.bad{border-color:var(--danger);background:#fbe7e4}
+</style>
+<style>
+/* تحسينات وصول وحركة — تدقيق 2026-12-05 (انتقالات أصلية خفيفة) */
+@media (prefers-reduced-motion: no-preference){
+  body{animation:gb-fade .4s ease both}
+  @keyframes gb-fade{from{opacity:0}to{opacity:1}}
+  .btn,button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+  .btn:hover,button:hover{transform:translateY(-1px)}
+  .card{transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -608,12 +629,12 @@ PAGES.live=function(){
   const mm=String(Math.floor(liveState.timerSec/60)).padStart(2,'0'), ss=String(liveState.timerSec%60).padStart(2,'0');
   return head('الحصة الحيّة — '+esc(g.name))
   +'<div class="grid c2">'
-  +'<div class="card"><h3>⏱️ مؤقت الحصة</h3><div class="timer" id="liveTimer">'+mm+':'+ss+'</div>'
+  +'<div class="card"><h3>مؤقت الحصة</h3><div class="timer" id="liveTimer">'+mm+':'+ss+'</div>'
   +'<div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.6rem 0">'
   +[5,10,15,45].map(m=>'<button class="chip'+(liveState.timerTotal===m*60?' on':'')+'" onclick="liveSetTimer('+m+')">'+m+' دقيقة</button>').join('')
   +'</div><div style="display:flex;gap:.5rem;justify-content:center"><button class="btn" id="liveStartBtn" onclick="liveToggleTimer()">'+(liveState.running?'⏸️ إيقاف مؤقت':'▶️ بدء')+'</button><button class="btn ghost" onclick="liveResetTimer()">↺ إعادة ضبط</button></div>'
   +'<p class="small muted" style="text-align:center;margin-top:.6rem">عدّادات اليوم — <span class="badge green">حاضر: '+c['حاضر']+'</span> <span class="badge red">غائب: '+c['غائب']+'</span> <span class="badge amber">متأخر: '+c['متأخر']+'</span> <span class="badge">مشاركات التقويم: '+fmtN(g.pupils.reduce((a,p)=>a+(+contGet(g.id,p.id).participation||0),0))+'</span></p></div>'
-  +'<div class="card"><h3>🎲 اختر تلميذاً عشوائياً</h3><p class="small muted">السحب يستثني الغائبين تلقائياً (حسب حضور اليوم)، مع مساعد صوتي ينطق اسم المختار.</p>'
+  +'<div class="card"><h3>اختر تلميذاً عشوائياً</h3><p class="small muted">السحب يستثني الغائبين تلقائياً (حسب حضور اليوم)، مع مساعد صوتي ينطق اسم المختار.</p>'
   +'<div id="livePick" style="font-size:1.35rem;font-weight:800;color:var(--accent2);min-height:2.2rem;text-align:center">'+esc(liveState.pick||'')+'</div>'
   +'<div style="text-align:center"><button class="btn" onclick="liveDraw()">🎯 ابدأ السحب</button> <button class="btn soft" onclick="liveVoiceHelp()">🔊 مساعد صوتي</button></div>'
   +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;justify-content:center"><button class="btn" onclick="liveSaveSession()">💾 حفظ وتوثيق الحصة</button><button class="btn ghost" onclick="liveToGradebook()">⇄ تحويل تقييم الحصة إلى سجل النقاط</button></div></div></div>'
@@ -802,13 +823,13 @@ PAGES.grades=function(){
     +'<td><select '+(st.closed?'disabled':'')+' onchange="gbSetRemark(\''+p.id+'\',this.value)"><option value="">'+(gbShow?apprAuto(avg,max):'—')+' (تلقائي)</option>'+['ممتاز','جيد جداً','جيد','حسن','متوسط','ضعيف'].map(a=>'<option'+(rk===a?' selected':'')+'>'+a+'</option>').join('')+'</select></td></tr>';
   }).join('')+'</table></div>'
   +'<p class="small muted" style="margin-top:.5rem">محلّل العلامات يقبل الأرقام المشرقية (٠١٢٣) والفاصلة، وقيمتي «غ» (غائب) و«معفى»، بخطوة 0.25 — القيم خارج السلم أو خارج الخطوة تُرفض وتُلوَّن بالأحمر. Enter ينقلك للتلميذ التالي.</p></div>'
-  +'<div class="grid c2"><div class="card"><h3>✔️ التحقق والإغلاق</h3>'
+  +'<div class="grid c2"><div class="card"><h3>التحقق والإغلاق</h3>'
   +'<p>تم التحقق منهم: <b>'+verN+' / '+g.pupils.length+'</b></p><div class="progress" style="margin-bottom:.7rem"><i style="width:'+(g.pupils.length?verN/g.pupils.length*100:0)+'%"></i></div>'
   +'<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn soft" onclick="gbVerifyAll()">تحقق من الكل</button><button class="btn ghost" onclick="gbPrintVerify()">طباعة تقرير التحقق</button></div>'
   +'<label style="display:flex;gap:.45rem;align-items:center;margin:.8rem 0"><input type="checkbox" class="big" '+(st.ready?'checked':'')+' onchange="gbSetReady(this.checked)"> النقاط جاهزة وصحيحة</label>'
   +'<button class="btn danger" onclick="gbClose()" '+(st.closed?'disabled':'')+'>🔒 حفظ نهائي وإغلاق السجل</button>'
   +(st.closed?'<button class="btn ghost" style="margin-inline-start:.5rem" onclick="gbReopen()">إعادة فتح السجل</button>':'')+'</div>'
-  +'<div class="card"><h3>📊 إحصائيات الفوج</h3>'
+  +'<div class="card"><h3>إحصائيات الفوج</h3>'
   +(stats?'<p>معدل الفوج: <b>'+fmtN(stats.mean)+' / '+max+'</b> — الأعلى: <b>'+fmtN(stats.max)+'</b> — الأدنى: <b>'+fmtN(stats.min)+'</b></p><p>فوق المعدل (≥ '+fmtN(max/2)+'): <b>'+stats.above+'</b> — تحت المعدل: <b>'+stats.below+'</b> — المكتمل: <b>'+complete+' / '+g.pupils.length+'</b></p>'+barChartSVG([{l:'فوق المعدل',v:stats.above},{l:'تحت المعدل',v:stats.below},{l:'المكتمل',v:complete}])
    :'<p class="muted">لا علامات رقمية بعد.</p>')+'</div></div>';
 };
@@ -1380,7 +1401,7 @@ let csExercises=[{name:'التمرين الأول',mark:4},{name:'التمرين
 function csMaxVal(){const s=document.getElementById('csStage');return s&&s.value!=='ابتدائي'?20:10}
 function csRenderEx(){
   const el=document.getElementById('csExList'); if(!el)return;
-  el.innerHTML=csExercises.map((e,i)=>'<div style="display:flex;gap:.4rem;margin-bottom:.4rem"><input value="'+esc(e.name)+'" onchange="csExercises['+i+'].name=this.value" placeholder="اسم التمرين"><input type="number" step="0.25" value="'+e.mark+'" style="max-width:90px" onchange="csExercises['+i+'].mark=parseFloat(this.value)||0;csRenderEx()"><button class="btn small danger" onclick="csExercises.splice('+i+',1);csRenderEx()">✕</button></div>').join('');
+  el.innerHTML=csExercises.map((e,i)=>'<div style="display:flex;gap:.4rem;margin-bottom:.4rem"><input value="'+esc(e.name)+'" onchange="csExercises['+i+'].name=this.value" placeholder="اسم التمرين"><input type="number" step="0.25" value="'+e.mark+'" style="max-width:90px" onchange="csExercises['+i+'].mark=parseFloat(this.value)||0;csRenderEx()"><button class="btn small danger" onclick="csExercises.splice('+i+',1);csRenderEx()" aria-label="حذف التمرين">✕</button></div>').join('');
   const sum=csExercises.reduce((a,e)=>a+(+e.mark||0),0), mx=csMaxVal();
   const sm=document.getElementById('csSum');
   if(sm)sm.innerHTML=' المجموع: <b>'+sum+'</b> / '+mx+(Math.abs(sum-mx)<0.001?' <span class="badge green">✓ متماسك</span>':' <span class="badge red">⚠️ لا يساوي السلم</span>');
@@ -1557,7 +1578,7 @@ PAGES.excel=function(){
   +'<div style="flex:0 0 auto"><button class="btn" onclick="xlImport()">⬆️ استيراد</button></div></div></div>'
   +'<div class="card"><h3>ملفات الطور: '+xlStage+' ('+DB.files.filter(f=>f.stage===xlStage).length+')</h3>'
   +(DB.files.filter(f=>f.stage===xlStage).length?DB.files.filter(f=>f.stage===xlStage).map(f=>'<div class="fileitem" style="margin-bottom:.5rem"><span class="grow">📗 '+esc(f.name)+' <span class="muted small">('+(f.size/1024).toFixed(1)+' KB — '+esc(f.date)+')</span></span><button class="btn small soft" onclick="xlCopy(\''+f.id+'\')">نسخ</button><button class="btn small" onclick="xlDownload(\''+f.id+'\')">تحميل/تصدير</button><button class="btn small danger" onclick="xlTrash(\''+f.id+'\')">حذف</button></div>').join(''):'<p class="muted">لا ملفات في هذا الطور بعد.</p>')
-  +'<h3 style="margin-top:1.2rem">🗑️ سلة المحذوفات ('+DB.trash.length+')</h3>'
+  +'<h3 style="margin-top:1.2rem">سلة المحذوفات ('+DB.trash.length+')</h3>'
   +(DB.trash.length?DB.trash.map(f=>'<div class="fileitem" style="margin-bottom:.5rem"><span class="grow">'+esc(f.name)+'</span><button class="btn small" onclick="xlRestore(\''+f.id+'\')">استرجاع</button><button class="btn small danger" onclick="DB.trash=DB.trash.filter(x=>x.id!==\''+f.id+'\');saveDB();go(\'excel\')">حذف نهائي</button></div>').join(''):'<p class="muted">السلة فارغة.</p>')+'</div>';
 };
 function xlImport(){
@@ -1646,7 +1667,7 @@ PAGES.annual=function(){
     +'<td>'+trendOf(r)+'</td><td><b>'+(a==null?'—':fmtN(a)+' / '+max)+'</b></td></tr>'}).join('')
   +'</table></div>'
   +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem"><button class="btn soft" onclick="annualWord()">📄 تصدير جدول المقارنة Word</button><button class="btn ghost" onclick="annualCouncilPrint()">🖨️ طباعة محضر المجلس</button><button class="btn" onclick="saveDB();toast(\'حُفظت المعدلات السنوية ✓\')">💾 حفظ المعدلات السنوية</button><button class="btn ghost" onclick="backupExport()">نسخة احتياطية كاملة</button><button class="btn ghost" onclick="annualFillT1()">تعبئة الفصل 1 من سجل النقاط</button></div></div>'
-  +'<div class="card"><h3>🗺️ خريطة الأخطاء من أرشيف المصحح الآلي</h3>'
+  +'<div class="card"><h3>خريطة الأخطاء من أرشيف المصحح الآلي</h3>'
   +(DB.papers.length?Object.keys(errBySubject).map(s=>{const e=errBySubject[s];const pct=e.max?Math.round(e.sum/e.max*100):0;return '<p>• <b>'+esc(s)+'</b>: '+e.n+' ورقة مصححة — متوسط الإتقان '+pct+'% '+(pct<50?'<span class="badge red">يحتاج درس معالجة</span>':pct<70?'<span class="badge amber">يحتاج تعزيزاً</span>':'<span class="badge green">مُتقَن</span>')+'</p>'}).join('')+'<p class="small muted">درس المعالجة المقترح: ركّز حصص الدعم على المادة الأضعف إتقاناً، بأمثلة مصححة من الأوراق نفسها ثم إعادة تقييم قصير.</p>'
    :'<p class="muted">لا أوراق مصححة في الأرشيف بعد — صحّح أوراقاً من قسم «المصحح الآلي» وستُبنى خريطة الأخطاء هنا تلقائياً.</p>')+'</div>';
 };
@@ -1713,12 +1734,12 @@ PAGES.councils=function(){
   +'</div><div class="card"><h3>مقارنة المكوّنات</h3>'
   +barChartSVG([{l:'متوسط التقويم المستمر',v:contAvg?Math.round(contAvg*10)/10:0},{l:'متوسط الاختبار',v:exAvg?Math.round(exAvg*10)/10:0},{l:'المعدل العام',v:st?Math.round(st.mean*10)/10:0}])
   +'<p class="small muted">تقويم مستمر: '+(contAvg==null?'—':fmtN(contAvg))+' • اختبار: '+(exAvg==null?'—':fmtN(exAvg))+' • معدل عام: '+(st?fmtN(st.mean):'—')+' (من '+max+')</p></div></div>'
-  +'<div class="grid c3" style="margin-bottom:1rem"><div class="card"><h3>🏆 لوحة الشرف</h3>'+(ranked.filter(r=>r.avg>=max*0.8).length?ranked.filter(r=>r.avg>=max*0.8).map(r=>'<p>• '+esc(r.p.name)+' — <b>'+fmtN(r.avg)+'</b></p>').join(''):'<p class="muted">لا أحد في لوحة الشرف بعد (≥ '+fmtN(max*0.8)+').</p>')+'</div>'
-  +'<div class="card"><h3>🛟 قريب من المعدل — للإنقاذ</h3>'+(rescue.length?rescue.map(r=>'<p>• '+esc(r.p.name)+' — '+fmtN(r.avg)+' (ينقصه '+fmtN(Math.round((half-r.avg)*100)/100)+')</p>').join(''):'<p class="muted">لا حالات قريبة من العتبة.</p>')+'</div>'
-  +'<div class="card"><h3>🆘 يحتاج دعماً مكثفاً</h3>'+(intensive.length?intensive.map(r=>'<p>• '+esc(r.p.name)+' — '+fmtN(r.avg)+'</p>').join(''):'<p class="muted">لا حالات دعم مكثف.</p>')+'</div></div>'
+  +'<div class="grid c3" style="margin-bottom:1rem"><div class="card"><h3>لوحة الشرف</h3>'+(ranked.filter(r=>r.avg>=max*0.8).length?ranked.filter(r=>r.avg>=max*0.8).map(r=>'<p>• '+esc(r.p.name)+' — <b>'+fmtN(r.avg)+'</b></p>').join(''):'<p class="muted">لا أحد في لوحة الشرف بعد (≥ '+fmtN(max*0.8)+').</p>')+'</div>'
+  +'<div class="card"><h3>قريب من المعدل — للإنقاذ</h3>'+(rescue.length?rescue.map(r=>'<p>• '+esc(r.p.name)+' — '+fmtN(r.avg)+' (ينقصه '+fmtN(Math.round((half-r.avg)*100)/100)+')</p>').join(''):'<p class="muted">لا حالات قريبة من العتبة.</p>')+'</div>'
+  +'<div class="card"><h3>يحتاج دعماً مكثفاً</h3>'+(intensive.length?intensive.map(r=>'<p>• '+esc(r.p.name)+' — '+fmtN(r.avg)+'</p>').join(''):'<p class="muted">لا حالات دعم مكثف.</p>')+'</div></div>'
   +'<div class="card" style="margin-bottom:1rem"><h3>الترتيب العام</h3><div style="overflow-x:auto"><table><tr><th>الترتيب</th><th>اللقب والاسم</th><th>التقييم المستمر</th><th>الاختبار</th><th>المعدل</th><th>التقدير</th></tr>'
   +ranked.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.p.name)+'</td><td>'+(typeof r.cont==='number'?fmtN(r.cont):(r.cont||'—'))+'</td><td>'+(typeof r.ex==='number'?fmtN(r.ex):(r.ex||'—'))+'</td><td><b>'+fmtN(r.avg)+'</b></td><td>'+(DB.gbRemarks[g.id+'|'+r.p.id+'|'+subj]||apprAuto(r.avg,max))+'</td></tr>').join('')+'</table></div></div>'
-  +'<div class="card"><h3>✍️ ملاحظات الأستاذ</h3><textarea id="councilNotes" rows="3" placeholder="ملاحظاتك وتوصياتك للمجلس…" onchange="DB.councilNotes=this.value;saveDB(true)">'+esc(DB.councilNotes||'')+'</textarea>'
+  +'<div class="card"><h3>ملاحظات الأستاذ</h3><textarea id="councilNotes" rows="3" placeholder="ملاحظاتك وتوصياتك للمجلس…" onchange="DB.councilNotes=this.value;saveDB(true)">'+esc(DB.councilNotes||'')+'</textarea>'
   +'<div style="display:flex;justify-content:space-between;margin-top:1.4rem"><span>توقيع الأستاذ: '+esc(prof.name)+'</span><span>توقيع المدير: ........................</span></div>'
   +'<hr style="border-color:var(--line);margin:1.2rem 0"><h3>محاضر المجالس المحفوظة ('+DB.councils.length+')</h3>'
   +(DB.councils.length?DB.councils.slice().reverse().map(c=>'<div style="border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.6rem"><b>'+esc(c.title)+'</b> <span class="badge">'+esc(c.date)+'</span><p class="small">'+esc(c.decisions)+'</p><button class="btn small soft" onclick="councilPrint(\''+c.id+'\')">🖨️ طباعة المحضر</button> <button class="btn small danger" onclick="DB.councils=DB.councils.filter(x=>x.id!==\''+c.id+'\');saveDB();go(\'councils\')">حذف</button></div>').join(''):'<p class="muted">لا محاضر محفوظة بعد.</p>')
@@ -1799,7 +1820,7 @@ function certHTML(g,p){
   const cfg=DB.certCfg, prof=DB.settings.profile, subj=g.subject||'اللغة العربية', max=maxMark(g), a=avgOf(g,p,subj);
   const ranked=g.pupils.map(x=>({p:x,a:avgOf(g,x,subj)})).filter(x=>x.a!=null).sort((x,y)=>y.a-x.a);
   const t=certTypes[p.id]||certDefaultType(g,p,ranked);
-  return '<div style="border:3px double #0e7a5f;padding:28px;text-align:center;page-break-after:always"><p>الجمهورية الجزائرية الديمقراطية الشعبية — وزارة التربية الوطنية</p><p>'+esc(cfg.directorate)+' — '+esc(cfg.school)+'</p><h1 style="color:#0e7a5f">'+esc(t)+'</h1><p>تُمنح هذه الشهادة للتلميذ(ة):</p><h2>'+esc(p.name)+'</h2><p>من فوج '+esc(g.name)+' — المادة: '+esc(subj)+(a!=null?' — بمعدل '+fmtN(a)+' / '+max:'')+'</p><p>حرّرت بتاريخ: '+esc(cfg.date||todayStr())+'</p><p style="margin-top:26px">الأستاذ: '+esc(prof.name)+'</p>'+(DB.settings.signature?'<img src="'+DB.settings.signature+'" style="max-width:150px">':'')+'</div>';
+  return '<div style="border:3px double #0e7a5f;padding:28px;text-align:center;page-break-after:always"><p>الجمهورية الجزائرية الديمقراطية الشعبية — وزارة التربية الوطنية</p><p>'+esc(cfg.directorate)+' — '+esc(cfg.school)+'</p><h1 style="color:#0e7a5f">'+esc(t)+'</h1><p>تُمنح هذه الشهادة للتلميذ(ة):</p><h2>'+esc(p.name)+'</h2><p>من فوج '+esc(g.name)+' — المادة: '+esc(subj)+(a!=null?' — بمعدل '+fmtN(a)+' / '+max:'')+'</p><p>حرّرت بتاريخ: '+esc(cfg.date||todayStr())+'</p><p style="margin-top:26px">الأستاذ: '+esc(prof.name)+'</p>'+(DB.settings.signature?'<img src="'+DB.settings.signature+'" alt="التوقيع المحفوظ" style="max-width:150px">':'')+'</div>';
 }
 function certPrintOne(pid){const g=curGroup(),p=g.pupils.find(x=>x.id===pid);printHTML(certHTML(g,p))}
 function certPrintAll(){const g=curGroup();if(!g){toast('لا فوج');return}printHTML(g.pupils.map(p=>certHTML(g,p)).join(''));toast('جاهز للطباعة — اختر «حفظ كـ PDF» لنسخة واحدة')}
@@ -1869,11 +1890,11 @@ const WILAYAS=['أدرار','الشلف','الأغواط','أم البواقي',
 PAGES.community=function(){
   const prof=DB.settings.profile;
   return head('المجتمع وإدارة المؤسسة')
-  +'<div class="grid c2"><div class="card"><h3>🌍 الشبكة الوطنية للأساتذة — 58 ولاية</h3><div style="display:flex;gap:.3rem;flex-wrap:wrap;max-height:300px;overflow:auto">'+WILAYAS.map((w,i)=>'<button class="chip'+(w===prof.wilaya?' on':'')+'" onclick="toast(\'ولاية '+(i+1)+' — '+w+': مجتمع أساتذة نشط، شارك مذكراتك عبر مكتبة التبادل\')">'+(i+1)+'. '+w+'</button>').join('')+'</div></div>'
-  +'<div class="card"><h3>🏫 وضع مؤسستي</h3><p>المؤسسة: <b>'+esc(prof.school)+'</b></p><p>الولاية: <b>'+esc(prof.wilaya)+'</b> — الطور: '+esc(prof.stage)+'</p><p>الأفواج: '+DB.groups.length+' — التلاميذ: '+DB.groups.reduce((a,g)=>a+g.pupils.length,0)+'</p><p>النوادي: '+DB.clubs.length+' — المذكرات: '+DB.memos.length+'</p>'
-  +'<h3 style="margin-top:1rem">📚 مكتبة التبادل</h3><div class="row"><div><label>شارك مذكرة من مذكراتي</label><select id="exShare">'+DB.memos.filter(m=>m.mine).map(m=>'<option value="'+m.id+'">'+esc(m.title)+'</option>').join('')+'</select></div><div style="flex:0 0 auto"><button class="btn" onclick="exAdd()">نشر في المكتبة</button></div></div>'
+  +'<div class="grid c2"><div class="card"><h3>الشبكة الوطنية للأساتذة — 58 ولاية</h3><div style="display:flex;gap:.3rem;flex-wrap:wrap;max-height:300px;overflow:auto">'+WILAYAS.map((w,i)=>'<button class="chip'+(w===prof.wilaya?' on':'')+'" onclick="toast(\'ولاية '+(i+1)+' — '+w+': مجتمع أساتذة نشط، شارك مذكراتك عبر مكتبة التبادل\')">'+(i+1)+'. '+w+'</button>').join('')+'</div></div>'
+  +'<div class="card"><h3>وضع مؤسستي</h3><p>المؤسسة: <b>'+esc(prof.school)+'</b></p><p>الولاية: <b>'+esc(prof.wilaya)+'</b> — الطور: '+esc(prof.stage)+'</p><p>الأفواج: '+DB.groups.length+' — التلاميذ: '+DB.groups.reduce((a,g)=>a+g.pupils.length,0)+'</p><p>النوادي: '+DB.clubs.length+' — المذكرات: '+DB.memos.length+'</p>'
+  +'<h3 style="margin-top:1rem">مكتبة التبادل</h3><div class="row"><div><label>شارك مذكرة من مذكراتي</label><select id="exShare">'+DB.memos.filter(m=>m.mine).map(m=>'<option value="'+m.id+'">'+esc(m.title)+'</option>').join('')+'</select></div><div style="flex:0 0 auto"><button class="btn" onclick="exAdd()">نشر في المكتبة</button></div></div>'
   +(DB.exchange.length?DB.exchange.map(x=>'<p class="small">📤 '+esc(x.title)+' — نُشرت '+esc(x.date)+'</p>').join(''):'<p class="muted small">لا منشورات بعد — المكتبة محلية على جهازك.</p>')
-  +'<h3 style="margin-top:1rem">🧑‍💼 لوحة المدير (نظرة شاملة)</h3><p class="small">حضور اليوم: '+Object.keys(DB.attendance).filter(k=>k.endsWith('|'+todayStr())).length+' فوج مسجّل — حصص الكراس: '+DB.notebook.length+' — أوراق مصححة: '+DB.papers.length+'</p></div></div>';
+  +'<h3 style="margin-top:1rem">لوحة المدير (نظرة شاملة)</h3><p class="small">حضور اليوم: '+Object.keys(DB.attendance).filter(k=>k.endsWith('|'+todayStr())).length+' فوج مسجّل — حصص الكراس: '+DB.notebook.length+' — أوراق مصححة: '+DB.papers.length+'</p></div></div>';
 };
 function exAdd(){const sel=document.getElementById('exShare');if(!sel.value){toast('لا مذكرة خاصة بك بعد');return}const m=DB.memos.find(x=>x.id===sel.value);DB.exchange.push({id:uid(),title:m.title,date:todayStr()});saveDB();toast('نُشرت في مكتبة التبادل');go('community')}
 /* ---------- 23) الأرشيف والنسخ والإعدادات ---------- */
@@ -1881,24 +1902,24 @@ PAGES.settings=function(){
   const s=DB.settings,p=s.profile;
   return head('الأرشيف والنسخ الاحتياطي والإعدادات')
   +'<div class="grid c2">'
-  +'<div class="card"><h3>👤 ملف الأستاذ</h3>'
+  +'<div class="card"><h3>ملف الأستاذ</h3>'
   +'<div class="row"><div><label>الاسم</label><input id="pfName" value="'+esc(p.name)+'"></div><div><label>الهاتف</label><input id="pfPhone" value="'+esc(p.phone||'')+'"></div></div>'
   +'<div class="row" style="margin-top:.6rem"><div><label>المؤسسة</label><input id="pfSchool" value="'+esc(p.school)+'"></div><div><label>الولاية</label><input id="pfWilaya" value="'+esc(p.wilaya)+'"></div></div>'
   +'<div class="row" style="margin-top:.6rem"><div><label>الطور</label><select id="pfStage"><option'+(p.stage==='ابتدائي'?' selected':'')+'>ابتدائي</option><option'+(p.stage==='متوسط'?' selected':'')+'>متوسط</option><option'+(p.stage==='ثانوي'?' selected':'')+'>ثانوي</option></select></div><div><label>المادة الرئيسية</label><input id="pfSubject" value="'+esc(p.subject)+'"></div></div>'
   +'<button class="btn" style="margin-top:.7rem" onclick="pfSave()">حفظ الملف</button>'
-  +'<h3 style="margin-top:1.2rem">🎨 المظهر</h3><div style="display:flex;gap:.4rem;flex-wrap:wrap">'
+  +'<h3 style="margin-top:1.2rem">المظهر</h3><div style="display:flex;gap:.4rem;flex-wrap:wrap">'
   +[['green','🟢 أخضر'],['blue','🔵 أزرق'],['maroon','🔴 عنابي'],['amber','🟠 كهرماني']].map(a=>'<button class="chip'+(s.accent===a[0]?' on':'')+'" onclick="DB.settings.accent=\''+a[0]+'\';saveDB(true);applySettings();go(\'settings\')">'+a[1]+'</button>').join('')
   +'<button class="chip'+(s.dark?' on':'')+'" onclick="toggleDark();go(\'settings\')">🌙 الوضع الليلي</button></div>'
   +'<div class="row" style="margin-top:.7rem"><div><label>الخط العربي</label><select onchange="DB.settings.font=this.value;saveDB(true);applySettings();toast(\'تم تغيير الخط\')"><option'+(s.font==='Cairo'?' selected':'')+'>Cairo</option><option'+(s.font==='Amiri'?' selected':'')+'>Amiri</option><option'+(s.font==='Tajawal'?' selected':'')+'>Tajawal</option></select></div>'
   +'<div><label>استيراد خط خاص (TTF/WOFF)</label><input type="file" accept=".ttf,.woff,.woff2" onchange="fontImport(this)"></div></div>'
-  +'<h3 style="margin-top:1.2rem">🔑 تغيير كلمة المرور</h3><div class="row"><div><label>الجديدة</label><input type="password" id="pwNew"></div><div style="flex:0 0 auto"><button class="btn soft" onclick="pwChange()">تغيير</button></div></div></div>'
-  +'<div class="card"><h3>🤖 محرك الذكاء — Gemini</h3><label>مفتاح API (يبقى على جهازك فقط ويُرسل في الترويسة حصراً)</label><input type="password" id="gmKey" value="'+esc(s.geminiKey||'')+'" placeholder="AIza…"><button class="btn" style="margin-top:.6rem" onclick="DB.settings.geminiKey=document.getElementById(\'gmKey\').value.trim();saveDB(true);toast(\'حُفظ المفتاح على الجهاز ✓\')">حفظ المفتاح</button>'
+  +'<h3 style="margin-top:1.2rem">تغيير كلمة المرور</h3><div class="row"><div><label>الجديدة</label><input type="password" id="pwNew"></div><div style="flex:0 0 auto"><button class="btn soft" onclick="pwChange()">تغيير</button></div></div></div>'
+  +'<div class="card"><h3>محرك الذكاء — Gemini</h3><label>مفتاح API (يبقى على جهازك فقط ويُرسل في الترويسة حصراً)</label><input type="password" id="gmKey" value="'+esc(s.geminiKey||'')+'" placeholder="AIza…"><button class="btn" style="margin-top:.6rem" onclick="DB.settings.geminiKey=document.getElementById(\'gmKey\').value.trim();saveDB(true);toast(\'حُفظ المفتاح على الجهاز ✓\')">حفظ المفتاح</button>'
   +'<p class="small muted">النماذج: gemini-3.8-flash ثم gemini-3.5-flash-lite مع بدائل ومهلة 30 ثانية، وبديل محلي عند غياب المفتاح.</p>'
-  +'<h3 style="margin-top:1.2rem">💾 النسخ الاحتياطي الكامل</h3><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" onclick="backupExport()">⬇️ تصدير JSON</button><button class="btn ghost" onclick="document.getElementById(\'bkFile\').click()">⬆️ استعادة من ملف</button><input type="file" id="bkFile" accept=".json" style="display:none" onchange="backupImport(this)"><button class="btn soft" onclick="downloadHTML()">⬇️ تحميل نسخة HTML من المنصة</button></div>'
+  +'<h3 style="margin-top:1.2rem">النسخ الاحتياطي الكامل</h3><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" onclick="backupExport()">⬇️ تصدير JSON</button><button class="btn ghost" onclick="document.getElementById(\'bkFile\').click()">⬆️ استعادة من ملف</button><input type="file" id="bkFile" accept=".json" style="display:none" onchange="backupImport(this)"><button class="btn soft" onclick="downloadHTML()">⬇️ تحميل نسخة HTML من المنصة</button></div>'
   +'<p class="small muted" style="margin-top:.5rem">نسخ داخلية تلقائية محفوظة: '+((DB.backups||[]).length)+' / 20 '+(DB.backups&&DB.backups.length?'<button class="btn small ghost" onclick="backupRestoreLast()">استعادة آخر نسخة داخلية</button>':'')+'</p>'
-  +'<h3 style="margin-top:1.2rem">🗄️ أرشيف نهاية الفصل</h3><div style="display:flex;gap:.4rem;flex-wrap:wrap">'+['الفصل الأول','الفصل الثاني','الفصل الثالث','نهاية السنة'].map(t=>'<button class="chip" onclick="archiveTerm(\''+t+'\')">📦 أرشفة '+t+'</button>').join('')+'</div>'
+  +'<h3 style="margin-top:1.2rem">أرشيف نهاية الفصل</h3><div style="display:flex;gap:.4rem;flex-wrap:wrap">'+['الفصل الأول','الفصل الثاني','الفصل الثالث','نهاية السنة'].map(t=>'<button class="chip" onclick="archiveTerm(\''+t+'\')">📦 أرشفة '+t+'</button>').join('')+'</div>'
   +(DB.archives.length?DB.archives.map(a=>'<p class="small">📦 '+esc(a.term)+' — '+esc(a.date)+' ('+a.groups+' أفواج، '+a.grades+' نقطة)</p>').join(''):'')
-  +'<h3 style="margin-top:1.2rem">🔐 نقل مشفّر برمز (AES-256)</h3><div class="row"><div><label>رمز النقل</label><input id="trCode" placeholder="اختر رمزاً قوياً"></div><div style="flex:0 0 auto"><button class="btn soft" onclick="transferExport()">تصدير مشفّر</button></div></div>'
+  +'<h3 style="margin-top:1.2rem">نقل مشفّر برمز (AES-256)</h3><div class="row"><div><label>رمز النقل</label><input id="trCode" placeholder="اختر رمزاً قوياً"></div><div style="flex:0 0 auto"><button class="btn soft" onclick="transferExport()">تصدير مشفّر</button></div></div>'
   +'<div class="row" style="margin-top:.5rem"><div><label>ملف مشفّر للاستيراد</label><input type="file" id="trFile" accept=".enc.json"></div><div style="flex:0 0 auto"><button class="btn ghost" onclick="transferImport()">فك واستيراد</button></div></div>'
   +'<p class="small muted">صلاحية الرمز 15 دقيقة من لحظة التصدير — بعدها يُرفض فك التشفير.</p></div></div>';
 };
@@ -1986,7 +2007,7 @@ PAGES.videos=function(){
   ];
   return head('دروس فيديو — المركز الإرشادي')
   +'<div class="notice" style="margin-bottom:1rem">🎬 شروحات إرشادية مكتوبة داخل المنصة ترافقك خطوة بخطوة في كل قسم — تعمل دون اتصال.</div>'
-  +'<div class="grid c2">'+guides.map((g,i)=>'<div class="card"><span class="badge">الدرس '+(i+1)+'</span><h3 style="margin-top:.5rem">▶️ '+g[0]+'</h3><p class="small">'+g[1]+'</p></div>').join('')+'</div>';
+  +'<div class="grid c2">'+guides.map((g,i)=>'<div class="card"><span class="badge">الدرس '+(i+1)+'</span><h3 style="margin-top:.5rem">▶ '+g[0]+'</h3><p class="small">'+g[1]+'</p></div>').join('')+'</div>';
 };
 /* =================== الإقلاع =================== */
 loadDB();
